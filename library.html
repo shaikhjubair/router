@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Life Router | Digital Library & Audio Hub</title>
+    <link 
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" 
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/abstract-designs.css">
+    <link rel="stylesheet" href="css/library.css">
+    <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+
+<link rel="apple-touch-icon" href="favicon.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Life Router">
+</head>
+<body>
+
+    <div class="abstract-bg-layer">
+        <div 
+            class="glow-orb orb-primary" 
+            style="background: radial-gradient(circle, #7a00ff, transparent 65%);">
+        </div>
+        <div 
+            class="glow-orb orb-secondary" 
+            style="background: radial-gradient(circle, #00f0ff, transparent 60%);">
+        </div>
+        <div 
+            class="glow-orb orb-accent" 
+            style="background: radial-gradient(circle, #ff007a, transparent 55%); opacity: 0.15; top: 60%; left: 30%;">
+        </div>
+        <div class="glass-grid-overlay"></div>
+    </div>
+
+    <div class="app-container">
+
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg 
+                        width="40" 
+                        height="40" 
+                        viewBox="0 0 24 24" 
+                        fill="none" 
+                        stroke="currentColor" 
+                        stroke-width="2.5" 
+                        stroke-linecap="round" 
+                        stroke-linejoin="round"
+                    >
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <h2>Life Router</h2>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="overview.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            <span>Overview</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="study.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                            <span>Study Tracker</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="skills.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                            <span>Skill Development</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="taskmanager.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span>Task & Timers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="expense.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                            <span>Expense Manager</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="spiritual.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+                                <path d="M2 12h20"></path>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                            <span>Spiritual</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="diet.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                                <line x1="6" y1="1" x2="6" y2="4"></line>
+                                <line x1="10" y1="1" x2="10" y2="4"></line>
+                                <line x1="14" y1="1" x2="14" y2="4"></line>
+                            </svg>
+                            <span>Health & Diet</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="library.html" class="nav-link" style="color: #7a00ff;">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="stroke: #7a00ff;">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                            <span>Library & Audio</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="location.reload()">
+                    <svg 
+                        viewBox="0 0 24 24" 
+                        fill="none" 
+                        stroke="currentColor" 
+                        stroke-width="2"
+                    >
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Lock System
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="topbar glass-panel-header">
+                <div class="search-bar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" placeholder="Search books, notes, authors, or podcasts...">
+                </div>
+                
+                <div class="topbar-actions">
+                    <div class="gemini-status monitoring" style="border-color: #7a00ff; color: #7a00ff; background: rgba(122,0,255,0.1);">
+                        <span class="status-pulse" style="background-color: #7a00ff;"></span>
+                        Knowledge Sync Active
+                    </div>
+                    <button class="notification-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                    </button>
+                    <div class="user-profile">
+                        <img src="assets/profile-placeholder.jpg" alt="Shaikh Jubair" class="profile-img" style="border-color: #7a00ff;">
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-scroll-area library-layout">
+                
+                <section class="page-header glass-panel" style="border-left-color: #7a00ff; position: relative;">
+                    <div style="position: absolute; right: 2%; top: -10%; opacity: 0.03; pointer-events: none;">
+                        <svg width="250" height="250" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                    </div>
+                    
+                    <div class="header-content-wrapper" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; width: 100%; gap: 2rem;">
+                        <div class="header-titles" style="flex: 1; min-width: 300px;">
+                            <div class="badge" style="background: rgba(122,0,255,0.1); color: #7a00ff; border: 1px solid rgba(122,0,255,0.3); margin-bottom: 10px; display: inline-block;">Knowledge Base v2.0</div>
+                            <h1>Digital Library & Audio Hub</h1>
+                            <p style="color: #c8b8d8; font-size: 1.05rem; margin-top: 10px; line-height: 1.6;">
+                                Track your daily reading, save insightful notes for your tech business, and log your podcast sessions.
+                            </p>
+                            
+                            <div class="quick-actions" style="margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: 1rem;">
+                                <button class="btn-primary" id="btn-add-book" style="background: linear-gradient(135deg, #7a00ff, #00f0ff); padding: 0.8rem 1.5rem; font-size: 0.95rem;">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    Add New Book
+                                </button>
+                                <button class="btn-primary" id="btn-add-note" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 0.8rem 1.5rem; font-size: 0.95rem;">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;">
+                                        <path d="M12 20h9"></path>
+                                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                                    </svg>
+                                    Write a Note
+                                </button>
+                                <button class="btn-primary" id="btn-log-podcast" style="background: rgba(255,170,0,0.1); border: 1px solid rgba(255,170,0,0.3); color: #ffaa00; padding: 0.8rem 1.5rem; font-size: 0.95rem;">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;">
+                                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                        <line x1="12" y1="19" x2="12" y2="22"></line>
+                                    </svg>
+                                    Log Podcast
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="reading-challenge-box" style="width: 350px; background: rgba(0,0,0,0.4); padding: 1.5rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);">
+                            <div class="challenge-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                <h3 style="font-size: 1.1rem; color: #fff;">2026 Reading Challenge</h3>
+                                <span style="font-size: 1.5rem;">📚</span>
+                            </div>
+                            <div class="challenge-stats" style="display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.8rem;">
+                                <span id="books-read-count" style="font-size: 2.8rem; font-weight: 800; color: #00f0ff; line-height: 1;">0</span>
+                                <span style="font-size: 1rem; color: #aaa;">/ 30 Books</span>
+                            </div>
+                            <div class="progress-bar-container" style="width: 100%; height: 10px; background: rgba(255,255,255,0.05); border-radius: 20px; overflow: hidden;">
+                                <div class="progress-bar-fill" id="yearly-challenge-progress" style="height: 100%; width: 0%; background: linear-gradient(90deg, #7a00ff, #00f0ff); border-radius: 20px; transition: width 0.5s ease;"></div>
+                            </div>
+                            <p id="challenge-status-text" style="font-size: 0.8rem; color: #888; margin-top: 0.8rem;">Start reading to build your empire.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="gemini-monitor-section glass-panel" style="background: linear-gradient(135deg, rgba(122,0,255,0.1) 0%, rgba(20,20,30,0.5) 100%); border-color: rgba(122,0,255,0.3); padding: 2rem;">
+                    <div class="gemini-header" style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem;">
+                        <svg class="gemini-icon" viewBox="0 0 24 24" fill="none" stroke="#7a00ff" stroke-width="2" style="width: 28px; height: 28px; filter: drop-shadow(0 0 8px rgba(122,0,255,0.5));">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                        <h3 style="color: #fff; font-size: 1.2rem;">Gemini AI Librarian Insights</h3>
+                    </div>
+                    <div class="gemini-content" style="padding-left: 3.5rem;">
+                        <p class="gemini-insight" id="gemini-library-text" style="border-left-color: #7a00ff; font-size: 1.05rem; line-height: 1.8; color: #e0d5e5; font-style: italic; border-left: 3px solid #7a00ff; padding-left: 1.5rem;">
+                            "System booting... Fetching reading logs and generating insights."
+                        </p>
+                    </div>
+                </section>
+
+                <div class="library-grid-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    
+                    <section class="currently-reading-widget glass-panel" style="padding: 2rem;">
+                        <div class="widget-header border-bottom" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <h3 style="color: #fff; font-size: 1.2rem;">Currently Reading</h3>
+                            <span class="badge" style="background: rgba(0,240,255,0.1); color: #00f0ff; border: 1px solid rgba(0,240,255,0.3); padding: 5px 12px; border-radius: 20px; font-size: 0.8rem;">Focus Mode</span>
+                        </div>
+                        
+                        <div id="active-book-container" style="min-height: 180px;">
+                            <div style="text-align: center; color: #666; padding: 2rem 0;">
+                                <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" style="margin-bottom: 10px; opacity: 0.5;">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                </svg>
+                                <p>No active book. Start reading to build your empire.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="podcast-log-widget glass-panel" style="padding: 2rem; background: linear-gradient(135deg, rgba(20,20,30,0.8), rgba(10,10,15,0.9));">
+                        <div class="widget-header border-bottom" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <h3 style="color: #fff; font-size: 1.2rem;">Podcast & Audio Log</h3>
+                            <button class="btn-icon" id="btn-edit-podcast" title="Update Log" style="background: rgba(255,255,255,0.05); padding: 8px; border-radius: 8px; color: #fff; border: 1px solid transparent; cursor: pointer;">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <div class="audio-log-card" style="margin-top: 1.5rem; background: rgba(0,0,0,0.3); padding: 1.8rem; border-radius: 16px; border-left: 4px solid #ffaa00; display: flex; align-items: center; gap: 1.5rem; box-shadow: inset 0 2px 10px rgba(0,0,0,0.2);">
+                            <div style="width: 70px; height: 70px; background: rgba(255,170,0,0.1); border-radius: 50%; display: flex; justify-content: center; align-items: center; border: 2px solid rgba(255,170,0,0.3); box-shadow: 0 0 15px rgba(255,170,0,0.2);">
+                                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#ffaa00" stroke-width="2">
+                                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                    <line x1="12" y1="19" x2="12" y2="22"></line>
+                                </svg>
+                            </div>
+                            <div style="flex: 1;">
+                                <h4 id="display-podcast-title" style="font-size: 1.3rem; color: #fff; margin-bottom: 5px;">No Active Podcast</h4>
+                                <p style="font-size: 0.95rem; color: #aaa;">Total Listened: <strong id="display-podcast-time" style="color: #ffaa00; font-size: 1.2rem;">0</strong> mins</p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 1.5rem; text-align: center;">
+                            <button class="btn-primary full-width" onclick="document.getElementById('modal-edit-podcast').classList.add('active')" style="background: rgba(255,170,0,0.1); border: 1px solid rgba(255,170,0,0.3); color: #ffaa00; padding: 0.8rem; font-size: 0.95rem; border-radius: 8px; cursor: pointer;">
+                                + Update Listen Time
+                            </button>
+                        </div>
+                    </section>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    
+                    <section class="bookshelf-section glass-panel" style="padding: 2rem;">
+                        <div class="widget-header border-bottom" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <h3 style="color: #fff; font-size: 1.3rem;">Master Bookshelf</h3>
+                        </div>
+                        <div class="books-list-container" id="master-bookshelf" style="display: flex; flex-direction: column; gap: 1rem; min-height: 200px;">
+                            </div>
+                    </section>
+
+                    <div class="library-notes-section glass-panel" style="padding: 2rem;">
+                        <div class="widget-header border-bottom" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <h3 style="color: #fff; font-size: 1.3rem;">Recent Notes & Highlights</h3>
+                            <button class="btn-primary" onclick="document.getElementById('modal-add-note').classList.add('active')" style="background: rgba(0,240,255,0.1); color: #00f0ff; border: 1px solid rgba(0,240,255,0.3); padding: 5px 12px; font-size: 0.85rem; border-radius: 8px;">+ Add Note</button>
+                        </div>
+                        <div class="notes-grid" id="master-notes" style="display: flex; flex-direction: column; gap: 1.2rem; min-height: 200px;">
+                            </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="modal-add-book">
+        <div class="modal-box glass-panel" style="background: rgba(15,10,22,0.98); border-radius: 20px; padding: 2.5rem; max-width: 500px; box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(122,0,255,0.2);">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 1rem;">
+                <h3 style="font-size: 1.5rem; color: #fff;">Add New Book</h3>
+                <button class="btn-close-modal" onclick="document.getElementById('modal-add-book').classList.remove('active')" style="background: rgba(255,255,255,0.05); border: none; padding: 8px; border-radius: 50%; color: #888; cursor: pointer;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form-add-book" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div class="input-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <label style="font-size: 0.85rem; color: #aaa; text-transform: uppercase; font-weight: 600;">Book Title</label>
+                        <input type="text" id="b-title" placeholder="e.g. Zero to One" required style="padding: 1.2rem; background: rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-size: 1rem;">
+                    </div>
+                    <div class="input-group-row" style="display: flex; gap: 1.5rem;">
+                        <div class="input-group" style="display: flex; flex-direction: column; gap: 0.5rem; flex: 1;">
+                            <label style="font-size: 0.85rem; color: #aaa; text-transform: uppercase; font-weight: 600;">Total Pages</label>
+                            <input type="number" id="b-pages" placeholder="e.g. 280" required style="padding: 1.2rem; background: rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-size: 1rem;">
+                        </div>
+                        <div class="input-group" style="display: flex; flex-direction: column; gap: 0.5rem; flex: 1;">
+                            <label style="font-size: 0.85rem; color: #aaa; text-transform: uppercase; font-weight: 600;">Genre</label>
+                            <input type="text" id="b-genre" placeholder="e.g. Business/Tech" required style="padding: 1.2rem; background: rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-size: 1rem;">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary full-width" style="margin-top: 1rem; padding: 1.2rem; background: linear-gradient(135deg, #7a00ff, #00f0ff); border: none; border-radius: 8px; color: #fff; font-weight: bold; font-size: 1rem; cursor: pointer; text-transform: uppercase; letter-spacing: 1px;">Save Book</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-update-progress">
+        <div class="modal-box glass-panel" style="background: rgba(15,10,22,0.98); border-radius: 20px; padding: 2.5rem; max-width: 500px; box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(0,240,255,0.2);">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 1rem;">
+                <h3 style="font-size: 1.5rem; color: #fff;">Update Reading Log</h3>
+                <button class="btn-close-modal" onclick="document.getElementById('modal-update-progress').classList.remove('active')" style="background: rgba(255,255,255,0.05); border: none; padding: 8px; border-radius: 50%; color: #888; cursor: pointer;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form-update-progress" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <input type="hidden" id="prog-book-id">
+                    
+                    <p style="color: #aaa; font-size: 0.9rem; line-height: 1.5;">Update your reading progress. You can easily add pages read today, subtract if you made a mistake, or manually override the total pages.</p>
+                    
+                    <div style="background: rgba(0,0,0,0.3); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                        <label style="font-size: 0.85rem; color: #aaa; text-transform: uppercase; font-weight: 600; display: block; margin-bottom: 10px;">Quick Adjust</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="number" id="prog-quick-pages" placeholder="e.g. 15" style="flex: 1; padding: 1rem; background: rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-size: 1rem;">
+                            <button type="button" id="btn-prog-add" style="background: rgba(0,255,136,0.15); color: #00ff88; border: 1px solid rgba(0,255,136,0.3); padding: 0 1.5rem; border-radius: 8px; font-weight: bold; cursor: pointer;">+ Add</button>
+                            <button type="button" id="btn-prog-sub" style="background: rgba(255,51,102,0.15); color: #ff3366; border: 1px solid rgba(255,51,102,0.3); padding: 0 1.5rem; border-radius: 8px; font-weight: bold; cursor: pointer;">- Reduce</button>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; color: #666; font-weight: 600;">— OR —</div>
+                    
+                    <div class="input-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <label style="font-size: 0.85rem; color: #aaa; text-transform: uppercase; font-weight: 600;">Manual Override (Total Pages Read)</label>
+                        <input type="number" id="prog-set-pages" placeholder="Enter exact total pages" style="padding: 1.2rem; background: rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-size: 1rem;">
+                    </div>
+                    
+                    <button type="submit" class="btn-primary full-width" style="margin-top: 0.5rem; padding: 1.2rem; background: linear-gradient(135deg, #00f0ff, #7a00ff); border: none; border-radius: 8px; color: #fff; font-weight: bold; font-size: 1rem; cursor: pointer; text-transform: uppercase; letter-spacing: 1px;">Confirm Progress</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-edit-podcast">
+        <div class="modal-box glass-panel" style="background: rgba(15,10,22,0.98); border-radius: 20px; padding: 2.5rem; max-width: 500px; box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(255,170,0,0.2);">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 1rem;">
+                <h3 style="font-size: 1.5rem; color: #fff;">Update Podcast Log</h3>
+                <button class="btn-close-modal" onclick="document.getElementById('modal-edit-podcast').classList.remove('active')" style="background: rgba(255,255,255,0.05); border: none; padding: 8px; border-radius: 50%; color: #888; cursor: pointer;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form-edit-podcast" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div class="input-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <label style="font-size: 0.85rem; color: #aaa; text-transform: uppercase; font-weight: 600;">Podcast Name</label>
+                        <input type="text" id="podcast-title-input" placeholder="e.g. Lex Fridman Podcast" required style="padding: 1.2rem; background: rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-size: 1rem;">
+                    </div>
+                    <div class="input-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <label style="font-size: 0.85rem; color: #aaa; text-transform: uppercase; font-weight: 600;">Minutes Listened</label>
+                        <input type="number" id="podcast-mins-input" placeholder="e.g. 45" required style="padding: 1.2rem; background: rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-size: 1rem;">
+                    </div>
+                    <button type="submit" class="btn-primary full-width" style="margin-top: 1rem; padding: 1.2rem; background: linear-gradient(135deg, #ffaa00, #ff007a); border: none; border-radius: 8px; color: #fff; font-weight: bold; font-size: 1rem; cursor: pointer; text-transform: uppercase; letter-spacing: 1px;">Save Audio Log</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-add-note">
+        <div class="modal-box glass-panel" style="background: rgba(15,10,22,0.98); border-radius: 20px; padding: 2.5rem; max-width: 550px; box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(122,0,255,0.2);">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 1rem;">
+                <h3 style="font-size: 1.5rem; color: #fff;">Save Brain Highlight</h3>
+                <button class="btn-close-modal" onclick="document.getElementById('modal-add-note').classList.remove('active')" style="background: rgba(255,255,255,0.05); border: none; padding: 8px; border-radius: 50%; color: #888; cursor: pointer;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form-add-note" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div class="input-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <label style="font-size: 0.85rem; color: #aaa; text-transform: uppercase; font-weight: 600;">Select Book</label>
+                        <select id="note-book-select" required style="padding: 1.2rem; background: rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-size: 1rem; appearance: none; cursor: pointer;">
+                            </select>
+                    </div>
+                    <div class="input-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <label style="font-size: 0.85rem; color: #aaa; text-transform: uppercase; font-weight: 600;">Note / Quote</label>
+                        <textarea id="note-text" rows="5" placeholder="Type your insightful thought here..." required style="padding: 1.2rem; background: rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-size: 1rem; resize: none; font-family: inherit;"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary full-width" style="margin-top: 1rem; padding: 1.2rem; background: linear-gradient(135deg, #7a00ff, #00f0ff); border: none; border-radius: 8px; color: #fff; font-weight: bold; font-size: 1rem; cursor: pointer; text-transform: uppercase; letter-spacing: 1px;">Save to Brain Vault</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/library.js"></script>
+    
+</body>
+</html>

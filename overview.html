@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Life Router | Dashboard Overview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/overview.css">
+    <link rel="stylesheet" href="css/abstract-designs.css">
+    <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+
+<link rel="apple-touch-icon" href="favicon.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Life Router">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <h2>Life Router</h2>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item active">
+                        <a href="overview.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            <span>Overview</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="study.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                            <span>Study Tracker</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="skills.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                            <span>Skill Development</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="taskmanager.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span>Task & Timers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="expense.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                            <span>Expense Manager</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="spiritual.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+                                <path d="M2 12h20"></path>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                            <span>Spiritual</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="diet.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                                <line x1="6" y1="1" x2="6" y2="4"></line>
+                                <line x1="10" y1="1" x2="10" y2="4"></line>
+                                <line x1="14" y1="1" x2="14" y2="4"></line>
+                            </svg>
+                            <span>Diet Plan</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="sports.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 20V10"></path>
+                                <path d="M12 20V4"></path>
+                                <path d="M6 20v-4"></path>
+                            </svg>
+                            <span>Sports & Exercise</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="screentime.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                            <span>Screen Time</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="library.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                            </svg>
+                            <span>Library</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    System Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="topbar">
+                <div class="search-bar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" placeholder="Quick search in router...">
+                </div>
+                
+                <div class="topbar-actions">
+                    <div class="gemini-status">
+                        <span class="status-dot active"></span>
+                        Gemini AI Active
+                    </div>
+                    <button class="notification-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                    </button>
+                    <div class="user-profile">
+                        <img src="assets/profile-placeholder.jpg" alt="Shaikh Jubair" class="profile-img">
+                        <div class="user-info">
+                            <h4>Shaikh Jubair</h4>
+                            <p>Admin Node</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-scroll-area">
+                
+                <section class="welcome-section glass-panel">
+                    <div class="welcome-text">
+                        <h1>System Overview, <span class="highlight">Jubair</span>.</h1>
+                        <p>Your tech empire construction is on track. Focus on consistency today.</p>
+                    </div>
+                    <div class="gemini-insight-box">
+                        <div class="insight-header">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7a00ff" stroke-width="2">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                            <h3>Gemini Daily Assessment</h3>
+                        </div>
+                        <p class="insight-text">"You hit 8.5 hours of your 10-hour study target yesterday. Excellent progress on Algorithm Analysis. Push a bit harder on MATH 1151 revision today to stay on your Europe higher study timeline."</p>
+                    </div>
+                </section>
+
+                <div class="bento-grid">
+                    
+                    <div class="widget-card study-widget glass-panel">
+                        <div class="widget-header">
+                            <h3>Study Tracker</h3>
+                            <a href="study.html" class="widget-link">View Details</a>
+                        </div>
+                        <div class="progress-ring-container">
+                            <div class="circular-progress">
+                                <span class="progress-value">6.5h</span>
+                            </div>
+                            <div class="target-text">of 10-hour goal</div>
+                        </div>
+                        <ul class="task-list">
+                            <li class="task-item">
+                                <span class="task-name">Algorithm Analysis</span>
+                                <span class="task-status complete">Done</span>
+                            </li>
+                            <li class="task-item">
+                                <span class="task-name">MATH 1151 Revision</span>
+                                <span class="task-status pending">Pending</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="widget-card skill-widget glass-panel">
+                        <div class="widget-header">
+                            <h3>Tech Skills</h3>
+                            <a href="skills.html" class="widget-link">View Details</a>
+                        </div>
+                        <div class="skill-bars">
+                            <div class="skill-track">
+                                <div class="skill-info">
+                                    <span>Python (AI Focus)</span>
+                                    <span>75%</span>
+                                </div>
+                                <div class="bar-bg"><div class="bar-fill" style="width: 75%;"></div></div>
+                            </div>
+                            <div class="skill-track">
+                                <div class="skill-info">
+                                    <span>Data Science Concepts</span>
+                                    <span>40%</span>
+                                </div>
+                                <div class="bar-bg"><div class="bar-fill" style="width: 40%;"></div></div>
+                            </div>
+                            <div class="skill-track">
+                                <div class="skill-info">
+                                    <span>English Conv. (15 min)</span>
+                                    <span>Completed</span>
+                                </div>
+                                <div class="bar-bg"><div class="bar-fill" style="width: 100%; background: #00ff88;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="widget-card task-widget glass-panel">
+                        <div class="widget-header">
+                            <h3>Active Timers</h3>
+                            <a href="taskmanager.html" class="widget-link">Manage</a>
+                        </div>
+                        <div class="pomodoro-display">
+                            <div class="timer-circle">
+                                <h2>25:00</h2>
+                                <p>Focus Mode</p>
+                            </div>
+                            <div class="timer-controls">
+                                <button class="btn-icon play">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                </button>
+                                <button class="btn-icon reset">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="widget-card expense-widget glass-panel">
+                        <div class="widget-header">
+                            <h3>Expense Manager</h3>
+                            <button class="add-btn">+</button>
+                        </div>
+                        <div class="balance-display">
+                            <p>Current Balance</p>
+                            <h2>৳ 12,450</h2>
+                        </div>
+                        <div class="recent-transactions">
+                            <div class="transaction">
+                                <div class="trans-icon food">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path></svg>
+                                </div>
+                                <div class="trans-details">
+                                    <p>Lunch</p>
+                                    <span>Today, 2:30 PM</span>
+                                </div>
+                                <div class="trans-amount negative">-৳ 150</div>
+                            </div>
+                            <div class="transaction">
+                                <div class="trans-icon transport">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                                </div>
+                                <div class="trans-details">
+                                    <p>Bus Ticket</p>
+                                    <span>Yesterday</span>
+                                </div>
+                                <div class="trans-amount negative">-৳ 800</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="widget-card spiritual-widget glass-panel">
+                        <div class="widget-header">
+                            <h3>Spiritual Tracker</h3>
+                        </div>
+                        <div class="prayer-grid">
+                            <div class="prayer-item completed">Fajr</div>
+                            <div class="prayer-item completed">Dhuhr</div>
+                            <div class="prayer-item current">Asr</div>
+                            <div class="prayer-item">Maghrib</div>
+                            <div class="prayer-item">Isha</div>
+                        </div>
+                        <div class="reading-progress">
+                            <p>Religious Reading: <span class="highlight-text">Page 45</span></p>
+                        </div>
+                    </div>
+
+                    <div class="widget-card screentime-widget glass-panel">
+                        <div class="widget-header">
+                            <h3>Device Usage</h3>
+                            <span class="sync-status">Synced</span>
+                        </div>
+                        <div class="device-stats">
+                            <div class="device">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                                <div class="device-info">
+                                    <p>iPhone</p>
+                                    <h4>3h 45m</h4>
+                                </div>
+                            </div>
+                            <div class="device">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                                <div class="device-info">
+                                    <p>MacBook</p>
+                                    <h4>6h 20m</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-placeholder">
+                            <div class="bar h-60"></div>
+                            <div class="bar h-80"></div>
+                            <div class="bar h-40"></div>
+                            <div class="bar h-90"></div>
+                            <div class="bar h-50"></div>
+                        </div>
+                    </div>
+
+                    <div class="widget-card diet-widget glass-panel">
+                        <div class="widget-header">
+                            <h3>Diet Plan</h3>
+                        </div>
+                        <div class="macro-circles">
+                            <div class="macro">
+                                <div class="circle protein">60g</div>
+                                <span>Protein</span>
+                            </div>
+                            <div class="macro">
+                                <div class="circle carbs">120g</div>
+                                <span>Carbs</span>
+                            </div>
+                            <div class="macro">
+                                <div class="circle water">2L</div>
+                                <span>Water</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="widget-card split-widget">
+                        <div class="mini-card glass-panel">
+                            <h4>Sports</h4>
+                            <p>Evening Walk: <strong>Pending</strong></p>
+                            <a href="sports.html">Log Activity</a>
+                        </div>
+                        <div class="mini-card glass-panel">
+                            <h4>Library</h4>
+                            <p>Currently Reading: <strong>Atomic Habits</strong></p>
+                            <a href="library.html">Open Shelf</a>
+                        </div>
+                    </div>
+
+                </div> </div> </main>
+    </div> <script src="js/overview.js"></script>
+</body>
+</html>

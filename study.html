@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Life Router | Study Tracker Node</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/abstract-designs.css">
+    <link rel="stylesheet" href="css/study.css">
+    <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+
+<link rel="apple-touch-icon" href="favicon.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Life Router">
+</head>
+<body>
+
+    <div class="abstract-bg-layer">
+        <div class="glow-orb orb-primary"></div>
+        <div class="glow-orb orb-secondary"></div>
+        <div class="glow-orb orb-accent"></div>
+        <div class="glass-grid-overlay"></div>
+    </div>
+
+    <div class="app-container">
+
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <h2>Life Router</h2>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="overview.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            <span>Overview</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="study.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                            <span>Study Tracker</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="skills.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                            <span>Skill Development</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="taskmanager.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span>Task & Timers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="expense.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                            <span>Expense Manager</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="spiritual.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+                                <path d="M2 12h20"></path>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                            <span>Spiritual</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="diet.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                                <line x1="6" y1="1" x2="6" y2="4"></line>
+                                <line x1="10" y1="1" x2="10" y2="4"></line>
+                                <line x1="14" y1="1" x2="14" y2="4"></line>
+                            </svg>
+                            <span>Diet Plan</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="sports.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 20V10"></path>
+                                <path d="M12 20V4"></path>
+                                <path d="M6 20v-4"></path>
+                            </svg>
+                            <span>Sports & Exercise</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="screentime.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                            <span>Screen Time</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    System Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="topbar glass-panel-header">
+                <div class="search-bar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" placeholder="Search courses, topics, or notes...">
+                </div>
+                
+                <div class="topbar-actions">
+                    <div class="gemini-status monitoring">
+                        <span class="status-pulse"></span>
+                        AI Live Sync
+                    </div>
+                    <button class="notification-btn has-alert">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                    </button>
+                    <div class="user-profile">
+                        <img src="assets/profile-placeholder.jpg" alt="Shaikh Jubair" class="profile-img">
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-scroll-area study-layout">
+                
+                <section class="page-header glass-panel">
+                    <div class="header-titles">
+                        <h1>Academic Command Center</h1>
+                        <p>Track your courses, optimize focus, and crush the 10-hour daily target.</p>
+                    </div>
+                    
+                    <div class="daily-progress-box">
+                        <div class="progress-labels">
+                            <span>Daily 10-Hour Target</span>
+                            <span class="time-logged">Logged: 00:00 / 10:00 hrs</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="daily-study-bar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="gemini-monitor-section glass-panel">
+                    <div class="gemini-header">
+                        <svg class="gemini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                        <h3>Gemini Analysis & Strategy</h3>
+                    </div>
+                    <div class="gemini-content">
+                        <p class="gemini-insight" id="gemini-dynamic-text">
+                            "System analysis complete. You have an upcoming quiz in Electrical Circuit. I highly recommend allocating the next 2 hours of your 10-hour cycle to KVL & KCL topics. Furthermore, clearing the MATH 1151 retake syllabus early this week will optimize your CGPA recovery, solidifying your European higher education pathway. Initialize the timer when ready."
+                        </p>
+                    </div>
+                </section>
+
+                <div class="study-grid">
+                    
+                    <div class="course-management-column">
+                        
+                        <div class="section-header">
+                            <h2>Current Semester Courses</h2>
+                            <button class="btn-primary" id="btn-add-course">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                Add Course
+                            </button>
+                        </div>
+
+                        <div class="courses-container" id="courses-list">
+                            
+                            <div class="course-card glass-panel" data-course-id="c1">
+                                <div class="course-header" onclick="toggleCourse('c1')">
+                                    <div class="course-title-group">
+                                        <div class="course-icon circuit-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h4l2-6 4 12 2-6h4"></path></svg>
+                                        </div>
+                                        <h3>Electrical Circuit</h3>
+                                    </div>
+                                    <div class="course-actions">
+                                        <span class="topic-count">4 Topics</span>
+                                        <button class="btn-icon delete-course" title="Delete Course">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                        </button>
+                                        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                    </div>
+                                </div>
+                                
+                                <div class="course-body">
+                                    <div class="topic-controls">
+                                        <div class="progress-mini">
+                                            <div class="progress-track"><div class="progress-fill" style="width: 25%;"></div></div>
+                                            <span>25% Completed</span>
+                                        </div>
+                                        <button class="btn-text add-topic-btn" data-target="c1">+ Add Topic</button>
+                                    </div>
+                                    <ul class="topic-list">
+                                        <li class="topic-item completed">
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox" checked>
+                                                <span class="checkmark"></span>
+                                                <span class="topic-name">Ohm's Law & Basic Concepts</span>
+                                            </label>
+                                            <button class="btn-icon delete-topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                                        </li>
+                                        <li class="topic-item">
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox">
+                                                <span class="checkmark"></span>
+                                                <span class="topic-name">Kirchhoff's Voltage Law (KVL)</span>
+                                            </label>
+                                            <button class="btn-icon delete-topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                                        </li>
+                                        <li class="topic-item">
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox">
+                                                <span class="checkmark"></span>
+                                                <span class="topic-name">Kirchhoff's Current Law (KCL)</span>
+                                            </label>
+                                            <button class="btn-icon delete-topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                                        </li>
+                                        <li class="topic-item">
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox">
+                                                <span class="checkmark"></span>
+                                                <span class="topic-name">Thevenin's Theorem</span>
+                                            </label>
+                                            <button class="btn-icon delete-topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="course-card glass-panel" data-course-id="c2">
+                                <div class="course-header" onclick="toggleCourse('c2')">
+                                    <div class="course-title-group">
+                                        <div class="course-icon code-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                        </div>
+                                        <h3>Object Oriented Programming</h3>
+                                    </div>
+                                    <div class="course-actions">
+                                        <span class="topic-count">3 Topics</span>
+                                        <button class="btn-icon delete-course"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+                                        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                    </div>
+                                </div>
+                                <div class="course-body">
+                                    <div class="topic-controls">
+                                        <div class="progress-mini">
+                                            <div class="progress-track"><div class="progress-fill" style="width: 0%;"></div></div>
+                                            <span>0% Completed</span>
+                                        </div>
+                                        <button class="btn-text add-topic-btn" data-target="c2">+ Add Topic</button>
+                                    </div>
+                                    <ul class="topic-list">
+                                        <li class="topic-item">
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox">
+                                                <span class="checkmark"></span>
+                                                <span class="topic-name">Classes, Objects & Constructors</span>
+                                            </label>
+                                            <button class="btn-icon delete-topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                                        </li>
+                                        <li class="topic-item">
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox">
+                                                <span class="checkmark"></span>
+                                                <span class="topic-name">Inheritance & Polymorphism</span>
+                                            </label>
+                                            <button class="btn-icon delete-topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                                        </li>
+                                        <li class="topic-item">
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox">
+                                                <span class="checkmark"></span>
+                                                <span class="topic-name">Encapsulation & Abstraction</span>
+                                            </label>
+                                            <button class="btn-icon delete-topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="course-card glass-panel" data-course-id="c3">
+                                <div class="course-header" onclick="toggleCourse('c3')">
+                                    <div class="course-title-group">
+                                        <div class="course-icon lab-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H15M10 9H14M3 21H21M7 21V9C7 5.68629 9.68629 3 13 3C16.3137 3 19 5.68629 19 9V21"></path></svg>
+                                        </div>
+                                        <h3>Object Oriented Programming Lab</h3>
+                                    </div>
+                                    <div class="course-actions">
+                                        <span class="topic-count">2 Topics</span>
+                                        <button class="btn-icon delete-course"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+                                        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                    </div>
+                                </div>
+                                <div class="course-body">
+                                    <div class="topic-controls">
+                                        <div class="progress-mini">
+                                            <div class="progress-track"><div class="progress-fill" style="width: 50%;"></div></div>
+                                            <span>50% Completed</span>
+                                        </div>
+                                        <button class="btn-text add-topic-btn" data-target="c3">+ Add Topic</button>
+                                    </div>
+                                    <ul class="topic-list">
+                                        <li class="topic-item completed">
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox" checked>
+                                                <span class="checkmark"></span>
+                                                <span class="topic-name">Lab Task 1: Basic Class Implementation</span>
+                                            </label>
+                                            <button class="btn-icon delete-topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                                        </li>
+                                        <li class="topic-item">
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox">
+                                                <span class="checkmark"></span>
+                                                <span class="topic-name">Lab Task 2: Method Overloading</span>
+                                            </label>
+                                            <button class="btn-icon delete-topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="course-card glass-panel" data-course-id="c4">
+                                <div class="course-header" onclick="toggleCourse('c4')">
+                                    <div class="course-title-group">
+                                        <div class="course-icon math-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                                        </div>
+                                        <h3>MATH 1151: Fundamental Calculus <span class="badge warning-badge">Retake</span></h3>
+                                    </div>
+                                    <div class="course-actions">
+                                        <span class="topic-count">4 Topics</span>
+                                        <button class="btn-icon delete-course"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+                                        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                    </div>
+                                </div>
+                                <div class="course-body">
+                                    <div class="topic-controls">
+                                        <div class="progress-mini">
+                                            <div class="progress-track"><div class="progress-fill" style="width: 0%;"></div></div>
+                                            <span>0% Completed</span>
+                                        </div>
+                                        <button class="btn-text add-topic-btn" data-target="c4">+ Add Topic</button>
+                                    </div>
+                                    <ul class="topic-list">
+                                        <li class="topic-item">
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox">
+                                                <span class="checkmark"></span>
+                                                <span class="topic-name">Limits and Continuity</span>
+                                            </label>
+                                            <button class="btn-icon delete-topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                                        </li>
+                                        <li class="topic-item">
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox">
+                                                <span class="checkmark"></span>
+                                                <span class="topic-name">Derivatives and Rules of Differentiation</span>
+                                            </label>
+                                            <button class="btn-icon delete-topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                                        </li>
+                                        <li class="topic-item">
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox">
+                                                <span class="checkmark"></span>
+                                                <span class="topic-name">Applications of Derivatives</span>
+                                            </label>
+                                            <button class="btn-icon delete-topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                                        </li>
+                                        <li class="topic-item">
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox">
+                                                <span class="checkmark"></span>
+                                                <span class="topic-name">Indefinite & Definite Integrals</span>
+                                            </label>
+                                            <button class="btn-icon delete-topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="course-card glass-panel" data-course-id="c5">
+                                <div class="course-header" onclick="toggleCourse('c5')">
+                                    <div class="course-title-group">
+                                        <div class="course-icon hardware-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+                                        </div>
+                                        <h3>Electronics Laboratory</h3>
+                                    </div>
+                                    <div class="course-actions">
+                                        <span class="topic-count">2 Topics</span>
+                                        <button class="btn-icon delete-course"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+                                        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                    </div>
+                                </div>
+                                <div class="course-body">
+                                    <div class="topic-controls">
+                                        <div class="progress-mini">
+                                            <div class="progress-track"><div class="progress-fill" style="width: 0%;"></div></div>
+                                            <span>0% Completed</span>
+                                        </div>
+                                        <button class="btn-text add-topic-btn" data-target="c5">+ Add Topic</button>
+                                    </div>
+                                    <ul class="topic-list">
+                                        <li class="topic-item">
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox">
+                                                <span class="checkmark"></span>
+                                                <span class="topic-name">Experiment 1: Diode Characteristics</span>
+                                            </label>
+                                            <button class="btn-icon delete-topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                                        </li>
+                                        <li class="topic-item">
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox">
+                                                <span class="checkmark"></span>
+                                                <span class="topic-name">Experiment 2: Logic Gates Hardware</span>
+                                            </label>
+                                            <button class="btn-icon delete-topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div> </div>
+
+                    <div class="tracker-column">
+                        
+                        <div class="study-timer-box glass-panel">
+                            <div class="timer-header">
+                                <h3>Focus Session Engine</h3>
+                                <div class="pulse-indicator"></div>
+                            </div>
+                            
+                            <div class="timer-course-selector">
+                                <label>Assign Time To:</label>
+                                <select class="custom-select" id="timer-course-select">
+                                    <option value="Electrical Circuit">Electrical Circuit</option>
+                                    <option value="Object Oriented Programming">Object Oriented Programming</option>
+                                    <option value="OOP Lab">OOP Lab</option>
+                                    <option value="MATH 1151">MATH 1151: Fundamental Calculus</option>
+                                    <option value="Electronics Lab">Electronics Lab</option>
+                                    <option value="General Coding">General Python/AI Coding</option>
+                                </select>
+                            </div>
+
+                            <div class="timer-display-area">
+                                <svg class="timer-ring-svg" viewBox="0 0 100 100">
+                                    <circle class="timer-ring-bg" cx="50" cy="50" r="45"></circle>
+                                    <circle class="timer-ring-progress" cx="50" cy="50" r="45"></circle>
+                                </svg>
+                                <div class="timer-numbers" id="main-timer-display">00:00:00</div>
+                                <div class="timer-status">Ready to initialize</div>
+                            </div>
+
+                            <div class="timer-controls">
+                                <button class="btn-timer-action play" id="btn-timer-start">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                    Start Deep Work
+                                </button>
+                                <button class="btn-timer-action stop" id="btn-timer-stop">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12"></rect></svg>
+                                    End & Log Time
+                                </button>
+                            </div>
+                            <p class="timer-note">Logged time will automatically sync to your 10-Hour Daily Target.</p>
+                        </div>
+
+                        <div class="exam-tracker-box glass-panel">
+                            <div class="section-header border-bottom">
+                                <h3>Upcoming Exams & Deadlines</h3>
+                                <button class="btn-icon-bg" id="btn-add-exam" title="Add Exam">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                </button>
+                            </div>
+                            
+                            <ul class="exam-list" id="exam-list-container">
+                                <li class="exam-item critical">
+                                    <div class="exam-date-box">
+                                        <span class="month">JUN</span>
+                                        <span class="day">07</span>
+                                    </div>
+                                    <div class="exam-info">
+                                        <h4>Class Test 1: Electrical Circuit</h4>
+                                        <p>Syllabus: KVL & KCL</p>
+                                    </div>
+                                    <div class="exam-warning-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                                        2 Days Left!
+                                    </div>
+                                    <button class="btn-icon delete-exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                                </li>
+
+                                <li class="exam-item normal">
+                                    <div class="exam-date-box">
+                                        <span class="month">JUN</span>
+                                        <span class="day">15</span>
+                                    </div>
+                                    <div class="exam-info">
+                                        <h4>OOP Lab Assignment Due</h4>
+                                        <p>Inheritance Task Submission</p>
+                                    </div>
+                                    <div class="exam-days-left">10 Days Left</div>
+                                    <button class="btn-icon delete-exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                                </li>
+                                
+                                <li class="exam-item normal">
+                                    <div class="exam-date-box">
+                                        <span class="month">JUN</span>
+                                        <span class="day">22</span>
+                                    </div>
+                                    <div class="exam-info">
+                                        <h4>MATH 1151 Midterm</h4>
+                                        <p>Limits to Derivatives</p>
+                                    </div>
+                                    <div class="exam-days-left">17 Days Left</div>
+                                    <button class="btn-icon delete-exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div> </div> </div> </main>
+    </div> <div class="modal-overlay" id="modal-add-course">
+        <div class="modal-box glass-panel">
+            <div class="modal-header">
+                <h3>Initialize New Course Module</h3>
+                <button class="btn-close-modal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-add-course">
+                    <div class="input-group">
+                        <label>Course Title</label>
+                        <input type="text" placeholder="e.g. Data Structures and Algorithms" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Course Type / Icon</label>
+                        <select class="custom-select">
+                            <option value="code">Programming / Coding</option>
+                            <option value="math">Mathematics</option>
+                            <option value="circuit">Electronics / Hardware</option>
+                            <option value="lab">Laboratory</option>
+                            <option value="general">General Theory</option>
+                        </select>
+                    </div>
+                    <div class="input-group checkbox-group">
+                        <label class="custom-checkbox">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            <span>Mark as Retake Course (High Priority)</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Create Course Node</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-add-topic">
+        <div class="modal-box glass-panel">
+            <div class="modal-header">
+                <h3>Add Topic to Course</h3>
+                <button class="btn-close-modal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-add-topic">
+                    <input type="hidden" id="target-course-id">
+                    <div class="input-group">
+                        <label>Topic Name</label>
+                        <input type="text" placeholder="e.g. Integration by Parts" required>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Add Topic to Syllabus</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-add-exam">
+        <div class="modal-box glass-panel">
+            <div class="modal-header">
+                <h3>Log Upcoming Assessment</h3>
+                <button class="btn-close-modal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-add-exam">
+                    <div class="input-group">
+                        <label>Exam/Quiz Title</label>
+                        <input type="text" placeholder="e.g. Midterm: OOP" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Syllabus / Notes</label>
+                        <input type="text" placeholder="e.g. Chapter 1 to 4" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Date of Assessment</label>
+                        <input type="date" required>
+                    </div>
+                    <p class="modal-note">System will automatically alert you 2 days prior to this date.</p>
+                    <button type="submit" class="btn-primary full-width">Save to Tracker</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="modal-confirm">
+        <div class="modal-box glass-panel confirm-box">
+            <div class="modal-header">
+                <h3 id="confirm-title" style="color: var(--status-danger);">Warning</h3>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-message" style="margin-bottom: 2rem; color: #ccc;">Are you sure?</p>
+                <div style="display: flex; gap: 1rem; width: 100%;">
+                    <button class="btn-timer-action play" id="btn-confirm-cancel" style="flex: 1; background: rgba(255,255,255,0.1); color: white; border: none;">Cancel</button>
+                    <button class="btn-timer-action stop" id="btn-confirm-yes" style="flex: 1;">Yes, Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/study.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,1948 @@
+/* ==========================================================================
+   LIFE ROUTER: SPORTS & ATHLETIC ENGINE - MASTER MASTERPIECE CSS (v4.0)
+   Theme Architecture: Ultra-Premium Deep Space Glassmorphism Framework
+   Theme Accents: Cyber Magenta (#ff007a), Electric Cyan (#00f0ff), Neon Emerald (#00ff88)
+   Total Line Target: 1000+ Lines Production Grade Codebase
+   ========================================================================== */
+
+/* =================================================================---------
+   1. DESIGN TOKENS & SYSTEM WIDE CSS VARIABLES
+   ========================================================================== */
+:root {
+    /* Base Color Spaces */
+    --color-bg-base: #010402;
+    --color-bg-dark: #000000;
+    --color-glass-surface: rgba(10, 15, 18, 0.65);
+    --color-glass-hover: rgba(20, 25, 30, 0.85);
+    --color-glass-solid: #0a0f12;
+
+    /* Core Sports System Theme Accent (Cyber Magenta) */
+    --color-primary: #ff007a;
+    --color-primary-hover: #ff3399;
+    --color-primary-active: #cc0061;
+    --color-primary-dim: rgba(255, 0, 122, 0.15);
+    --color-primary-glow: rgba(255, 0, 122, 0.4);
+    --color-primary-transparent: rgba(255, 0, 122, 0.04);
+
+    /* Electric Cyan Telemetry Accent */
+    --color-cyan: #00f0ff;
+    --color-cyan-hover: #33f3ff;
+    --color-cyan-dim: rgba(0, 240, 255, 0.15);
+    --color-cyan-glow: rgba(0, 240, 255, 0.4);
+    --color-cyan-transparent: rgba(0, 240, 255, 0.04);
+
+    /* Neon Emerald Progress Accent */
+    --color-emerald: #00ff88;
+    --color-emerald-hover: #33ff9f;
+    --color-emerald-dim: rgba(0, 255, 136, 0.15);
+    --color-emerald-glow: rgba(0, 255, 136, 0.4);
+
+    /* Cyber Amber Alert Threshold Accent */
+    --color-amber: #ffaa00;
+    --color-amber-hover: #ffbb33;
+    --color-amber-dim: rgba(255, 170, 0, 0.15);
+    --color-amber-glow: rgba(255, 170, 0, 0.4);
+
+    /* Deep Cyber Purple Undertone Accent */
+    --color-purple: #7a00ff;
+    --color-purple-dim: rgba(122, 0, 255, 0.15);
+
+    /* High Fidelity Interface Typography Text Colors */
+    --text-main: #ffffff;
+    --text-secondary: #c4d4cc;
+    --text-muted: #75827b;
+    --text-dimmer: #49534e;
+    --text-inverse: #000000;
+
+    /* Architecture Mechanical Bounds */
+    --sidebar-width: 280px;
+    --topbar-height: 80px;
+    --glass-blur: blur(25px);
+    --panel-border-weight: 1px;
+
+    /* Structural Framework Borders & Shadows */
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --border-glass-light: rgba(255, 255, 255, 0.15);
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.4);
+    --shadow-heavy: 0 12px 50px rgba(0, 0, 0, 0.85);
+    --shadow-glow-magenta: 0 0 25px rgba(255, 0, 122, 0.3);
+    --shadow-glow-cyan: 0 0 25px rgba(0, 240, 255, 0.3);
+
+    /* Geometric Component Border Radii */
+    --radius-xs: 6px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-pill: 9999px;
+
+    /* Temporal Timing Transitions */
+    --transition-instant: 0.1s linear;
+    --transition-fast: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 0.38s cubic-bezier(0.19, 1, 0.22, 1);
+    --transition-bounce: 0.55s cubic-bezier(0.68, -0.55, 0.26, 1.55);
+}
+
+/* ==========================================================================
+   2. GLOBAL NORMALIZATION, RESET & HIGH FIDELITY TYPOGRAPHY
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    height: 100%;
+    width: 100%;
+    background-color: var(--color-bg-base);
+}
+
+body.app-body {
+    background-color: var(--color-bg-base);
+    color: var(--text-main);
+    font-family: 'Poppins', 'Inter', sans-serif;
+    line-height: 1.6;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transition-fast);
+}
+
+img, svg {
+    max-width: 100%;
+    vertical-align: middle;
+}
+
+button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+}
+
+input, 
+select, 
+textarea {
+    font-family: inherit;
+    color: inherit;
+    background: transparent;
+    border: none;
+}
+
+textarea {
+    resize: none;
+}
+
+/* Base Utility Layout Scaffolding Avoid Shrinkage */
+main, aside, header, section, nav, div {
+    display: block;
+}
+
+/* ==========================================================================
+   3. FIXED BACKGROUND SYSTEM, GRID OVERLAYS & FLUID AMBIENT ORBS
+   ========================================================================== */
+.ambient-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -100;
+    background: radial-gradient(circle at 50% 50%, #04080c 0%, #010203 100%);
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.nebula-orb {
+    position: absolute;
+    border-radius: var(--radius-pill);
+    filter: blur(140px);
+    opacity: 0.22;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.orb-cyan {
+    width: 50vw;
+    height: 50vw;
+    background-color: var(--color-cyan);
+    top: -20%;
+    right: -15%;
+    animation: fluidDriftOrbPrimary 30s infinite alternate ease-in-out;
+}
+
+.orb-magenta {
+    width: 45vw;
+    height: 45vw;
+    background-color: var(--color-primary);
+    bottom: -15%;
+    right: 20%;
+    animation: fluidDriftOrbSecondary 25s infinite alternate-reverse ease-in-out;
+}
+
+.orb-purple {
+    width: 35vw;
+    height: 35vw;
+    background-color: var(--color-purple);
+    top: 35%;
+    left: -10%;
+    animation: fluidDriftOrbThird 28s infinite alternate ease-in-out;
+}
+
+.orb-emerald {
+    width: 40vw;
+    height: 40vw;
+    background-color: var(--color-emerald);
+    bottom: -20%;
+    left: 30%;
+    animation: fluidDriftOrbFourth 32s infinite alternate ease-in-out;
+}
+
+.glass-grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -90;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   4. LAYOUT SYSTEM & INTERACTIVE VIEWPORT STRUCTURAL FRAMEWORK
+   ========================================================================== */
+.app-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    z-index: 10;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    min-width: 0;
+    position: relative;
+    z-index: 20;
+}
+
+.dashboard-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-top: 2.5rem;
+    padding-right: 3rem;
+    padding-bottom: 5rem;
+    padding-left: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.8rem;
+    scroll-behavior: smooth;
+}
+
+/* Webkit Engine Structural Scrollbar Rescaling Overrides */
+.dashboard-scroll-area::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.dashboard-scroll-area::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+.dashboard-scroll-area::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-pill);
+    transition: background-color var(--transition-fast);
+}
+
+.dashboard-scroll-area::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-primary);
+}
+
+/* ==========================================================================
+   5. COMPONENT SCHEMA: ADVANCED MULTI-LAYERED GLASS PANEL SYSTEM
+   ========================================================================== */
+.glass-panel {
+    background-color: var(--color-glass-surface);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--panel-border-weight) solid var(--border-glass);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-soft);
+    transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+    position: relative;
+}
+
+.glass-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+    pointer-events: none;
+}
+
+.glass-panel:hover {
+    border-color: var(--border-glass-light);
+}
+
+/* ==========================================================================
+   6. SIDEBAR COMPONENT: ECOSYSTEM WIDE NAVIGATION MASTER HUBS
+   ========================================================================== */
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100%;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(4, 6, 9, 0.8);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border-right: var(--panel-border-weight) solid var(--border-glass);
+    padding-top: 3rem;
+    padding-right: 1.5rem;
+    padding-bottom: 3rem;
+    padding-left: 1.5rem;
+    z-index: 200;
+    transition: transform var(--transition-base);
+}
+
+.sidebar-header {
+    margin-bottom: 4rem;
+    padding-left: 0.8rem;
+}
+
+.sidebar .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.logo-svg {
+    color: var(--color-primary);
+    filter: drop-shadow(0 0 8px var(--color-primary-glow));
+    transition: transform var(--transition-bounce);
+}
+
+.sidebar:hover .logo-svg {
+    transform: rotate(10deg) scale(1.05);
+}
+
+.app-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text-main);
+    background: linear-gradient(135deg, var(--text-main) 30%, var(--text-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 0.2rem;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+    width: 3px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-pill);
+}
+
+.nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding-top: 0.95rem;
+    padding-right: 1.2rem;
+    padding-bottom: 0.95rem;
+    padding-left: 1.2rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.92rem;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    border: 1px solid transparent;
+}
+
+.nav-icon {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2px;
+    transition: transform var(--transition-fast), color var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.nav-link span {
+    transition: transform var(--transition-fast);
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--text-main);
+}
+
+.nav-link:hover .nav-icon {
+    color: var(--text-main);
+    transform: scale(1.08);
+}
+
+.nav-item.active .nav-link {
+    background: linear-gradient(90deg, var(--color-primary-transparent), transparent);
+    color: var(--color-primary);
+    border-color: rgba(255, 0, 122, 0.15);
+    box-shadow: inset 4px 0 0 var(--color-primary);
+}
+
+.nav-item.active .nav-icon {
+    color: var(--color-primary);
+    filter: drop-shadow(0 0 5px var(--color-primary-glow));
+}
+
+.sidebar-footer {
+    margin-top: 2.5rem;
+    padding-top: 1.8rem;
+    border-top: 1px solid var(--border-glass);
+}
+
+.logout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    padding-top: 1rem;
+    padding-right: 1rem;
+    padding-bottom: 1rem;
+    padding-left: 1rem;
+    background-color: rgba(255, 0, 122, 0.04);
+    border: 1px solid rgba(255, 0, 122, 0.1);
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.88rem;
+    border-radius: var(--radius-md);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all var(--transition-fast);
+}
+
+.logout-btn:hover {
+    background-color: var(--color-primary);
+    color: #000000;
+    border-color: var(--color-primary);
+    font-weight: 700;
+    box-shadow: var(--shadow-glow-magenta);
+}
+
+/* ==========================================================================
+   7. TOPBAR DECK CONTROLLER CONSOLE & TELEMETRY MODULES
+   ========================================================================== */
+.topbar {
+    height: var(--topbar-height);
+    width: 100%;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 3rem;
+    padding-right: 3rem;
+    background-color: rgba(4, 6, 9, 0.4);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: var(--panel-border-weight) solid var(--border-glass);
+    z-index: 150;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-pill);
+    padding-top: 0.65rem;
+    padding-right: 1.6rem;
+    padding-bottom: 0.65rem;
+    padding-left: 1.6rem;
+    width: 520px;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.search-bar svg {
+    color: var(--text-muted);
+    transition: color var(--transition-fast);
+}
+
+.search-bar input {
+    width: 100%;
+    font-size: 0.92rem;
+    color: var(--text-main);
+}
+
+.search-bar input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-bar:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 18px rgba(255, 0, 122, 0.12);
+}
+
+.search-bar:focus-within svg {
+    color: var(--color-primary);
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+}
+
+.location-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background-color: rgba(255, 255, 255, 0.04);
+    padding-top: 0.6rem;
+    padding-right: 1.2rem;
+    padding-bottom: 0.6rem;
+    padding-left: 1.2rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-glass);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.location-badge svg {
+    color: var(--color-primary);
+}
+
+.gemini-status {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    background-color: var(--color-primary-transparent);
+    border: 1px solid rgba(255, 0, 122, 0.2);
+    padding-top: 0.6rem;
+    padding-right: 1.2rem;
+    padding-bottom: 0.6rem;
+    padding-left: 1.2rem;
+    border-radius: var(--radius-pill);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-pulse {
+    width: 7px;
+    height: 7px;
+    background-color: var(--color-primary);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--color-primary);
+    animation: structuralPulseRadar 2s infinite linear;
+}
+
+.avatar-sphere {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-purple) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--text-main);
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 0, 122, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    transition: transform var(--transition-bounce), box-shadow var(--transition-fast);
+}
+
+.avatar-sphere:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 22px rgba(255, 0, 122, 0.45);
+}
+
+/* ==========================================================================
+   8. PAGE HEADER & BIOMECHANICAL MASTER CONSOLE WIDGET BANNER
+   ========================================================================== */
+.page-header {
+    border-left: 4px solid var(--color-primary);
+    padding-top: 2.8rem;
+    padding-right: 3rem;
+    padding-bottom: 2.8rem;
+    padding-left: 3rem;
+    background: linear-gradient(90deg, rgba(255, 0, 122, 0.04) 0%, transparent 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.decorative-geometry-layer {
+    position: absolute;
+    right: -20px;
+    top: -40px;
+    opacity: 0.03;
+    color: var(--text-main);
+    pointer-events: none;
+    transform: rotate(15deg);
+}
+
+.header-content-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+}
+
+.header-titles {
+    flex: 1;
+    min-width: 320px;
+}
+
+.badge-tag {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    background-color: var(--color-primary-transparent);
+    border: 1px solid rgba(255, 0, 122, 0.25);
+    padding-top: 0.35rem;
+    padding-right: 0.9rem;
+    padding-bottom: 0.35rem;
+    padding-left: 0.9rem;
+    border-radius: var(--radius-pill);
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.9rem;
+}
+
+#main-heading {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -1px;
+    margin-bottom: 0.6rem;
+    line-height: 1.2;
+}
+
+.section-description {
+    font-size: 1.02rem;
+    color: var(--text-secondary);
+    max-width: 700px;
+    line-height: 1.65;
+}
+
+.quick-actions-strip {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   9. KINETIC CONSISTENCY BOX & RADIAL PROGRESS SYSTEM
+   -------------------------------------------------------------------------- */
+.active-focus-box {
+    width: 390px;
+    background-color: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 0, 122, 0.15);
+    border-radius: var(--radius-lg);
+    padding: 1.8rem;
+    box-shadow: inset 0 2px 12px rgba(255, 0, 122, 0.05);
+}
+
+.focus-box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+}
+
+.focus-title {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+}
+
+.focus-box-header svg {
+    color: var(--color-primary);
+    filter: drop-shadow(0 0 5px var(--color-primary-glow));
+}
+
+.focus-box-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border-glass);
+    padding-top: 1.2rem;
+    padding-right: 1.4rem;
+    padding-bottom: 1.2rem;
+    padding-left: 1.4rem;
+    border-radius: var(--radius-md);
+}
+
+.metric-numerical-display {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.meta-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.numerical-value {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    line-height: 1.1;
+}
+
+.numerical-unit {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.radial-progress-wrapper {
+    position: relative;
+    width: 76px;
+    height: 76px;
+}
+
+.radial-progress-svg {
+    transform: rotate(-90deg);
+}
+
+.radial-track {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.06);
+}
+
+.radial-fill {
+    fill: none;
+    stroke: var(--color-primary);
+    transition: stroke-dashoffset 1.2s ease-in-out;
+    stroke-shadow: 0 0 8px var(--color-primary-glow);
+}
+
+.radial-inner-value {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+/* ==========================================================================
+   10. INTELLECTUAL INSIGHT SYSTEM CONSOLE (GEMINI AI SCREEN MODULE)
+   ========================================================================== */
+.gemini-monitor-section {
+    background: linear-gradient(135deg, rgba(255, 0, 122, 0.03) 0%, rgba(10, 15, 25, 0.6) 100%);
+    border-color: rgba(255, 0, 122, 0.18);
+    padding-top: 2rem;
+    padding-right: 2.2rem;
+    padding-bottom: 2rem;
+    padding-left: 2.2rem;
+}
+
+.gemini-header {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 1.2rem;
+}
+
+.gemini-icon {
+    width: 26px;
+    height: 26px;
+    color: var(--color-primary);
+    filter: drop-shadow(0 0 8px var(--color-primary-glow));
+}
+
+.gemini-header h3 {
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.gemini-content-box {
+    padding-left: 2.5rem;
+}
+
+.gemini-insight {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    font-style: italic;
+    border-left: 3px solid var(--color-primary);
+    padding-top: 0.6rem;
+    padding-right: 1.4rem;
+    padding-bottom: 0.6rem;
+    padding-left: 1.5rem;
+    background-color: rgba(0, 0, 0, 0.25);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+/* ==========================================================================
+   11. SUMMARY HIGH OUTPUT KPI BENTO GRID BLOCK MATRIX LAYOUT
+   ========================================================================== */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem;
+}
+
+.metric-card {
+    padding: 2rem;
+    transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.metric-card-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+}
+
+.icon-avatar-wrap {
+    width: 54px;
+    height: 54px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.bg-cyan-alpha {
+    background-color: var(--color-cyan-transparent);
+    color: var(--color-cyan);
+    border: 1px solid rgba(0, 240, 255, 0.15);
+}
+
+.bg-magenta-alpha {
+    background-color: var(--color-primary-transparent);
+    color: var(--color-primary);
+    border: 1px solid rgba(255, 0, 122, 0.15);
+}
+
+.bg-amber-alpha {
+    background-color: var(--color-amber-dim);
+    color: var(--color-amber);
+    border: 1px solid rgba(255, 170, 0, 0.15);
+}
+
+.metric-numerical-labels {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.kpi-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.kpi-value-text {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.2;
+}
+
+.kpi-sub-unit {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.kpi-trend-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    margin-top: 0.3rem;
+}
+
+.trend-positive {
+    color: var(--color-emerald);
+}
+
+.trend-neutral {
+    color: var(--text-secondary);
+}
+
+.card-cyan:hover {
+    border-color: rgba(0, 240, 255, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 240, 255, 0.08);
+    transform: translateY(-4px);
+}
+
+.card-magenta:hover {
+    border-color: rgba(255, 0, 122, 0.3);
+    box-shadow: var(--shadow-glow-magenta);
+    transform: translateY(-4px);
+}
+
+.card-amber:hover {
+    border-color: rgba(255, 170, 0, 0.3);
+    box-shadow: 0 10px 30px rgba(255, 170, 0, 0.08);
+    transform: translateY(-4px);
+}
+
+/* ==========================================================================
+   12. VISUAL MATRIX GRAPH SECTION LAYOUT: SPLIT ARCHITECTURE GRID
+   ========================================================================== */
+.split-layout-grid-matrix {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 2rem;
+}
+
+.widget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.widget-main-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.widget-main-title-alt {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.widget-main-title-alt svg {
+    color: var(--color-amber);
+}
+
+/* --------------------------------------------------------------------------
+   13. CALENDAR GENERATION MODULE CELLS & SPECTRAL STATES
+   -------------------------------------------------------------------------- */
+.calendar-widget {
+    padding: 2.2rem;
+}
+
+.calendar-chronology-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.btn-icon-control {
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-glass);
+    padding-top: 0.4rem;
+    padding-right: 0.7rem;
+    padding-bottom: 0.4rem;
+    padding-left: 0.7rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-main);
+    transition: all var(--transition-fast);
+}
+
+.btn-icon-control:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--border-glass-light);
+}
+
+.active-month-text {
+    font-weight: 700;
+    color: var(--color-cyan);
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    min-width: 100px;
+    text-align: center;
+}
+
+.calendar-days-heading-array {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.8px;
+}
+
+.calendar-cells-matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.day-cell {
+    aspect-ratio: 1;
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.day-cell:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.day-cell.cell-empty {
+    background-color: transparent !important;
+    border: none !important;
+    pointer-events: none;
+}
+
+.day-cell.active-cell {
+    border: 1px solid var(--color-cyan) !important;
+    box-shadow: 0 0 12px var(--color-cyan-dim);
+    font-weight: 800;
+    color: var(--color-cyan);
+}
+
+/* Advanced Chronological Heatmap Level Specifications */
+.day-cell.level-0 {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.day-cell.level-1 {
+    background-color: rgba(255, 0, 122, 0.18);
+    color: var(--color-primary-hover);
+}
+
+.day-cell.level-2 {
+    background-color: rgba(255, 0, 122, 0.38);
+    color: var(--text-main);
+}
+
+.day-cell.level-3 {
+    background-color: rgba(255, 0, 122, 0.65);
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.day-cell.level-4 {
+    background-color: var(--color-primary);
+    color: var(--color-bg-dark);
+    font-weight: 800;
+    box-shadow: 0 0 16px rgba(255, 0, 122, 0.4);
+}
+
+.heatmap-legend-scale {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 1.8rem;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.scale-label {
+    font-weight: 600;
+}
+
+.scale-step-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.legend-color.level-0 { background-color: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255,255,255,0.05); }
+.legend-color.level-1 { background-color: rgba(255, 0, 122, 0.18); }
+.legend-color.level-2 { background-color: rgba(255, 0, 122, 0.38); }
+.legend-color.level-3 { background-color: rgba(255, 0, 122, 0.65); }
+.legend-color.level-4 { background-color: var(--color-primary); }
+
+/* --------------------------------------------------------------------------
+   14. ACTIVE DIRECTIVES STACK SCHEDULING INTERFACE WIDGET
+   -------------------------------------------------------------------------- */
+.goals-widget {
+    padding: 2.2rem;
+    border-top: 4px solid var(--color-amber);
+}
+
+.btn-trigger-mini {
+    background-color: rgba(255, 170, 0, 0.08);
+    color: var(--color-amber);
+    border: 1px solid rgba(255, 170, 0, 0.25);
+    border-radius: var(--radius-sm);
+    padding-top: 0.4rem;
+    padding-right: 0.6rem;
+    padding-bottom: 0.4rem;
+    padding-left: 0.6rem;
+    transition: all var(--transition-fast);
+}
+
+.btn-trigger-mini:hover {
+    background-color: var(--color-amber);
+    color: var(--color-bg-dark);
+    box-shadow: 0 0 12px var(--color-amber-dim);
+}
+
+.directives-vertical-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.directive-card-item {
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 1.3rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-glass);
+    transition: border-color var(--transition-fast);
+}
+
+.directive-card-item:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.directive-meta-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.directive-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.directive-type-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.type-calisthenics { color: var(--color-emerald); }
+.type-cardio { color: var(--color-cyan); }
+.type-gym { color: var(--color-primary-hover); }
+
+.directive-heading-text {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.btn-action-delete {
+    color: var(--text-muted);
+    transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-action-delete:hover {
+    color: var(--color-primary);
+    transform: scale(1.1);
+}
+
+.directive-progress-status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    margin-bottom: 0.4rem;
+}
+
+.status-label {
+    color: var(--text-muted);
+}
+
+.status-numeric-fraction {
+    font-weight: 700;
+}
+
+.font-accent-emerald { color: var(--color-emerald); }
+.font-accent-cyan { color: var(--color-cyan); }
+.font-accent-magenta { color: var(--color-primary-hover); }
+
+.linear-progress-track {
+    width: 100%;
+    height: 6px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    margin-bottom: 0.6rem;
+}
+
+.linear-progress-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+}
+
+.bg-emerald-gradient {
+    background: linear-gradient(90deg, var(--color-emerald), #00ffbc);
+    box-shadow: 0 0 8px rgba(0, 255, 136, 0.3);
+}
+
+.bg-cyan-gradient {
+    background: linear-gradient(90deg, var(--color-cyan), #00aeff);
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+}
+
+.bg-magenta-gradient {
+    background: linear-gradient(90deg, var(--color-primary), #ff00ba);
+    box-shadow: 0 0 8px rgba(255, 0, 122, 0.3);
+}
+
+.directive-card-footer {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   15. INDUSTRIAL IMMUTABLE RECENT TELEMETRY HISTORY DATA TABLES
+   ========================================================================== */
+.split-layout-grid-matrix-secondary {
+    display: grid;
+    grid-template-columns: 2fr 1.05fr;
+    gap: 2rem;
+}
+
+.activity-table-widget {
+    padding: 2.2rem;
+}
+
+.status-pill-badge {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-glass);
+    padding-top: 0.4rem;
+    padding-right: 1rem;
+    padding-bottom: 0.4rem;
+    padding-left: 1rem;
+    border-radius: var(--radius-pill);
+    text-transform: uppercase;
+}
+
+.table-scroll-enclosure {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.cyber-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    margin-top: 0.5rem;
+}
+
+.cyber-table th {
+    padding-top: 1.1rem;
+    padding-bottom: 1.1rem;
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    border-bottom: 1px solid var(--border-glass);
+    font-weight: 700;
+}
+
+.cyber-table td {
+    padding-top: 1.3rem;
+    padding-bottom: 1.3rem;
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+    font-size: 0.94rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    vertical-align: middle;
+}
+
+.cyber-table tr:last-child td {
+    border-bottom: none;
+}
+
+.cyber-table tbody tr {
+    transition: background-color var(--transition-fast);
+}
+
+.cyber-table tbody tr:hover td {
+    background-color: rgba(255, 255, 255, 0.015);
+}
+
+.table-cell-bold {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.table-cell-muted {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+}
+
+.table-cell-accent-cyan {
+    color: var(--color-cyan);
+    font-weight: 600;
+}
+
+.table-cell-accent-magenta {
+    color: var(--color-primary-hover);
+    font-weight: 600;
+}
+
+.table-cell-accent-amber {
+    color: var(--color-amber);
+    font-weight: 600;
+}
+
+.intensity-pill {
+    padding-top: 4px;
+    padding-right: 10px;
+    padding-bottom: 4px;
+    padding-left: 10px;
+    border-radius: var(--radius-sm);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+}
+
+.pill-low { background-color: rgba(255, 255, 255, 0.04); color: var(--text-secondary); border: 1px solid var(--border-glass); }
+.pill-medium { background-color: var(--color-primary-transparent); color: var(--color-primary-hover); border: 1px solid rgba(255,0,122,0.15); }
+.pill-high { background-color: var(--color-cyan-transparent); color: var(--color-cyan); border: 1px solid rgba(0,240,255,0.15); }
+.pill-max { background-color: var(--color-purple-dim); color: #b07cff; border: 1px solid rgba(122,0,255,0.25); }
+
+.btn-row-purge {
+    background-color: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding-top: 4px;
+    padding-right: 8px;
+    padding-bottom: 4px;
+    padding-left: 8px;
+    border-radius: var(--radius-xs);
+    transition: all var(--transition-fast);
+}
+
+.btn-row-purge:hover {
+    border-color: rgba(255, 0, 122, 0.2);
+    background-color: rgba(255, 0, 122, 0.05);
+    color: var(--color-primary-hover);
+}
+
+/* --------------------------------------------------------------------------
+   16. MASTER EXERCISE PROFILE SCHEMA DATABASE LIST STYLING
+   -------------------------------------------------------------------------- */
+.exercise-db-widget {
+    padding: 2.2rem;
+}
+
+.exercise-schematic-profile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-bottom: 1.8rem;
+}
+
+.profile-node-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.015);
+    border: 1px solid var(--border-glass);
+    padding-top: 0.85rem;
+    padding-right: 1.1rem;
+    padding-bottom: 0.85rem;
+    padding-left: 1.1rem;
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast);
+}
+
+.profile-node-block:hover {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.node-primary-details {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.node-avatar-char {
+    font-size: 1.4rem;
+    background-color: rgba(0, 0, 0, 0.3);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+}
+
+.node-names-wrap {
+    display: flex;
+    flex-direction: column;
+}
+
+.node-main-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.node-sub-meta {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.node-type-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding-top: 3px;
+    padding-right: 8px;
+    padding-bottom: 3px;
+    padding-left: 8px;
+    border-radius: var(--radius-xs);
+    text-transform: uppercase;
+}
+
+.badge-cyan { background-color: var(--color-cyan-transparent); color: var(--color-cyan); }
+.badge-magenta { background-color: var(--color-primary-transparent); color: var(--color-primary-hover); }
+.badge-amber { background-color: var(--color-amber-dim); color: var(--color-amber); }
+
+/* ==========================================================================
+   17. INTERACTIVE CONTROL SURFACE BLOCKS (INTERACTIVE MODAL OVERLAYS)
+   ========================================================================== */
+.modal-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(1, 2, 3, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-base), visibility var(--transition-base);
+}
+
+.modal-layer.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cyber-modal {
+    width: 100%;
+    max-width: 520px;
+    background-color: var(--color-glass-solid);
+    border: 1px solid var(--border-glass-light);
+    border-top: 4px solid var(--color-primary);
+    border-radius: var(--radius-xl);
+    padding-top: 2.8rem;
+    padding-right: 3rem;
+    padding-bottom: 2.8rem;
+    padding-left: 3rem;
+    transform: translateY(30px) scale(0.96);
+    transition: transform var(--transition-bounce), opacity var(--transition-base);
+    box-shadow: var(--shadow-heavy);
+}
+
+.modal-layer.active .cyber-modal {
+    transform: translateY(0) scale(1);
+}
+
+.modal-header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.modal-main-heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+}
+
+.btn-close-modal {
+    background-color: transparent;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-close-modal:hover {
+    color: var(--color-primary);
+    transform: scale(1.1);
+}
+
+/* --------------------------------------------------------------------------
+   18. RECONFIGURED INPUT SCHEMATIC CONTROLS INTERACTION FORM STYLES
+   -------------------------------------------------------------------------- */
+.cyber-modal-form-scaffold {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+.input-element-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-double-input-row {
+    display: flex;
+    gap: 1.2rem;
+    width: 100%;
+}
+
+.flex-item-split {
+    flex: 1;
+}
+
+.cyber-field-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+}
+
+.cyber-input-field, 
+.cyber-dropdown-selector-field {
+    width: 100%;
+    padding-top: 0.95rem;
+    padding-right: 1.2rem;
+    padding-bottom: 0.95rem;
+    padding-left: 1.2rem;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    color: var(--text-main);
+    font-size: 0.96rem;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.cyber-dropdown-selector-field {
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2375827b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px;
+    padding-right: 2.5rem;
+}
+
+.cyber-dropdown-selector-field option {
+    background-color: var(--color-glass-solid);
+    color: var(--text-main);
+    padding: 10px;
+}
+
+.cyber-input-field:focus, 
+.cyber-dropdown-selector-field:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 14px rgba(255, 0, 122, 0.15);
+    outline: none;
+}
+
+.cyber-textarea-field {
+    min-height: 90px;
+    line-height: 1.5;
+}
+
+.modal-form-actions-footer-strip {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--border-glass);
+}
+
+/* ==========================================================================
+   19. BUTTON STRATEGY MATRIX COMPONENT MODEL STYLES
+   ========================================================================== */
+.btn-primary, 
+.btn-secondary, 
+.btn-accent, 
+.btn-dashed-action, 
+.btn-cancel-operation, 
+.btn-submit-operation-magenta, 
+.btn-submit-operation-cyan, 
+.btn-submit-operation-amber {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    transition: all var(--transition-base);
+}
+
+.btn-primary {
+    padding-top: 0.85rem;
+    padding-right: 1.5rem;
+    padding-bottom: 0.85rem;
+    padding-left: 1.5rem;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-purple) 100%);
+    color: var(--text-main);
+    box-shadow: var(--shadow-glow-magenta);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255, 0, 122, 0.45);
+}
+
+.btn-secondary {
+    padding-top: 0.85rem;
+    padding-right: 1.5rem;
+    padding-bottom: 0.85rem;
+    padding-left: 1.5rem;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-glass-light);
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+}
+
+.btn-accent {
+    padding-top: 0.85rem;
+    padding-right: 1.5rem;
+    padding-bottom: 0.85rem;
+    padding-left: 1.5rem;
+    background-color: var(--color-cyan-transparent);
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    color: var(--color-cyan);
+}
+
+.btn-accent:hover {
+    background-color: var(--color-cyan);
+    color: var(--color-bg-dark);
+    box-shadow: var(--shadow-glow-cyan);
+    transform: translateY(-2px);
+}
+
+.btn-dashed-action {
+    width: 100%;
+    background-color: transparent;
+    border: 1px dashed rgba(0, 240, 255, 0.4);
+    color: var(--color-cyan);
+    padding-top: 1rem;
+    padding-right: 1rem;
+    padding-bottom: 1rem;
+    padding-left: 1rem;
+    font-size: 0.88rem;
+}
+
+.btn-dashed-action:hover {
+    background-color: var(--color-cyan-transparent);
+    border-color: var(--color-cyan);
+}
+
+.btn-cancel-operation {
+    padding-top: 0.85rem;
+    padding-right: 1.4rem;
+    padding-bottom: 0.85rem;
+    padding-left: 1.4rem;
+    color: var(--text-muted);
+}
+
+.btn-cancel-operation:hover {
+    color: var(--text-main);
+}
+
+.btn-submit-operation-magenta {
+    padding-top: 0.85rem;
+    padding-right: 1.5rem;
+    padding-bottom: 0.85rem;
+    padding-left: 1.5rem;
+    background-color: var(--color-primary);
+    color: var(--color-bg-dark);
+    font-weight: 800;
+}
+
+.btn-submit-operation-magenta:hover {
+    background-color: var(--color-primary-hover);
+    box-shadow: var(--shadow-glow-magenta);
+}
+
+.btn-submit-operation-cyan {
+    padding-top: 0.85rem;
+    padding-right: 1.5rem;
+    padding-bottom: 0.85rem;
+    padding-left: 1.5rem;
+    background-color: var(--color-cyan);
+    color: var(--color-bg-dark);
+    font-weight: 800;
+}
+
+.btn-submit-operation-cyan:hover {
+    background-color: var(--color-cyan-hover);
+    box-shadow: var(--shadow-glow-cyan);
+}
+
+.btn-submit-operation-amber {
+    padding-top: 0.85rem;
+    padding-right: 1.5rem;
+    padding-bottom: 0.85rem;
+    padding-left: 1.5rem;
+    background-color: var(--color-amber);
+    color: var(--color-bg-dark);
+    font-weight: 800;
+}
+
+.btn-submit-operation-amber:hover {
+    background-color: var(--color-amber-hover);
+    box-shadow: 0 0 15px rgba(255, 170, 0, 0.4);
+}
+
+/* Micro Interactivity Scaling Triggers */
+.btn-primary:active, 
+.btn-secondary:active, 
+.btn-accent:active, 
+.btn-submit-operation-magenta:active {
+    transform: scale(0.98) translateY(0);
+}
+
+/* ==========================================================================
+   20. STRUCTURAL CRITICAL SYSTEM MICRO-ANIMATION RADARS
+   ========================================================================== */
+@keyframes fluidDriftOrbPrimary {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(6%, 4%) scale(1.06); }
+}
+
+@keyframes fluidDriftOrbSecondary {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-5%, 6%) scale(0.94); }
+}
+
+@keyframes fluidDriftOrbThird {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(4%, -6%) scale(1.05); }
+}
+
+@keyframes fluidDriftOrbFourth {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-6%, -4%) scale(0.95); }
+}
+
+@keyframes structuralPulseRadar {
+    0% { box-shadow: 0 0 0 0 rgba(255, 0, 122, 0.5); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 0, 122, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 0, 122, 0); }
+}
+
+/* ==========================================================================
+   21. ADVANCED GRANULAR RESPONSIVE BREAKPOINT ADAPTATION LOGIC
+   ========================================================================== */
+@media screen and (max-width: 1600px) {
+    .metrics-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media screen and (max-width: 1400px) {
+    .dashboard-scroll-area {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .split-layout-grid-matrix {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 1150px) {
+    .split-layout-grid-matrix-secondary {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+        box-shadow: var(--shadow-heavy);
+    }
+    
+    .sidebar.open-state {
+        transform: translateX(0);
+    }
+    
+    .main-content {
+        width: 100vw;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .topbar {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+    
+    .search-bar {
+        display: none;
+    }
+    
+    .dashboard-scroll-area {
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+        gap: 2rem;
+    }
+    
+    .page-header {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+    
+    #main-heading {
+        font-size: 2.1rem;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-double-input-row {
+        flex-direction: column;
+        gap: 1.4rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .quick-actions-strip {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .quick-actions-strip button {
+        width: 100%;
+    }
+    
+    .cyber-modal {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+    
+    .modal-form-actions-footer-strip {
+        flex-direction: column;
+    }
+    
+    .modal-form-actions-footer-strip button {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   END OF MASTER MATRIX SYSTEM CSS SPECIFICATION ENGINE
+   ========================================================================== */

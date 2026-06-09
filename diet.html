@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Life Router | Ultimate Health, Diet & Fitness Command</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/abstract-designs.css">
+    <link rel="stylesheet" href="css/diet.css">
+    <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+
+<link rel="apple-touch-icon" href="favicon.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Life Router">
+</head>
+<body>
+
+    <div class="vault-lock-overlay active" id="finance-lock-screen">
+        <div class="lock-box glass-panel">
+            <div class="lock-icon-container">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+            </div>
+            <h2>Bio-Metric Vault Locked</h2>
+            <p>Authentication required to access Body, Diet & Mind Engine.</p>
+            
+            <form id="vault-unlock-form">
+                <div class="pin-input-group">
+                    <input type="password" id="vault-pin" placeholder="Enter PIN (e.g. 2025)" required autocomplete="off">
+                </div>
+                <div id="vault-error-msg" class="error-msg">Authentication Failed!</div>
+                <button type="submit" class="btn-primary full-width" style="background: linear-gradient(135deg, #ff007a, #00f0ff);">
+                    Initialize Engine
+                </button>
+            </form>
+            <div class="secure-note" style="margin-top: 20px; font-size: 0.8rem; color: #666;">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 5px;">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                End-to-End Encrypted Node
+            </div>
+        </div>
+    </div>
+
+    <div class="abstract-bg-layer">
+        <div class="glow-orb orb-primary" style="background: radial-gradient(circle, #ff007a, transparent 65%);"></div>
+        <div class="glow-orb orb-secondary" style="background: radial-gradient(circle, #00f0ff, transparent 60%);"></div>
+        <div class="glow-orb orb-accent" style="background: radial-gradient(circle, #00ff88, transparent 55%); opacity: 0.15; top: 60%; left: 30%;"></div>
+        <div class="glow-orb" style="background: radial-gradient(circle, #7a00ff, transparent 50%); opacity: 0.1; top: 20%; right: 40%; width: 40vw; height: 40vw; position: absolute; filter: blur(100px);"></div>
+        <div class="glass-grid-overlay"></div>
+    </div>
+
+    <div class="app-container">
+
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <h2>Life Router</h2>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="overview.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            <span>Overview</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="study.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                            <span>Study Tracker</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="skills.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                            <span>Skill Development</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="taskmanager.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span>Task & Timers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="expense.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                            <span>Expense Manager</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="spiritual.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+                                <path d="M2 12h20"></path>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                            <span>Spiritual</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="diet.html" class="nav-link" style="color: #ff007a;">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="stroke: #ff007a;">
+                                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                                <line x1="6" y1="1" x2="6" y2="4"></line>
+                                <line x1="10" y1="1" x2="10" y2="4"></line>
+                                <line x1="14" y1="1" x2="14" y2="4"></line>
+                            </svg>
+                            <span>Health, Diet & Body</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="sports.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 20V10"></path>
+                                <path d="M12 20V4"></path>
+                                <path d="M6 20v-4"></path>
+                            </svg>
+                            <span>Sports & Exercise</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="location.reload()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Lock System
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="topbar glass-panel-header">
+                <div class="search-bar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" placeholder="Search meals, macros, workouts, or health logs...">
+                </div>
+                
+                <div class="topbar-actions">
+                    <div class="gemini-status monitoring" style="border-color: #ff007a; color: #ff007a; background: rgba(255,0,122,0.1);">
+                        <span class="status-pulse" style="background-color: #ff007a;"></span>
+                        Biometrics Active
+                    </div>
+                    <button class="notification-btn has-alert">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                    </button>
+                    <div class="user-profile">
+                        <img src="assets/profile-placeholder.jpg" alt="Shaikh Jubair" class="profile-img" style="border-color: #ff007a;">
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-scroll-area diet-layout">
+                
+                <section class="page-header glass-panel" style="border-left-color: #ff007a; position: relative; overflow: hidden;">
+                    <div style="position: absolute; right: -5%; top: -20%; opacity: 0.05; pointer-events: none;">
+                        <svg width="300" height="300" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                        </svg>
+                    </div>
+                    
+                    <div class="header-content-wrapper" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                        <div class="header-titles">
+                            <div class="badge" style="background: rgba(0,240,255,0.1); color: #00f0ff; border: 1px solid rgba(0,240,255,0.3); margin-bottom: 10px; display: inline-block;">System v3.0 Operational</div>
+                            <h1>Advanced Body & Mind Engine</h1>
+                            <p>Control your sleep, macros, fasting windows, and fitness performance.</p>
+                        </div>
+                        
+                        <div class="global-health-score" style="display: flex; align-items: center; gap: 20px;">
+                            <div class="score-circle">
+                                <svg viewBox="0 0 36 36" class="circular-chart" style="width: 100px; height: 100px;">
+                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="3"/>
+                                    <path class="circle" stroke-dasharray="85, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#ff007a" stroke-width="3" stroke-linecap="round" id="global-vitality-ring"/>
+                                    <text x="18" y="20.35" class="percentage" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" id="global-vitality-text">0%</text>
+                                </svg>
+                            </div>
+                            <div class="score-details">
+                                <h3 style="color: #fff; font-size: 1.1rem; margin-bottom: 5px;">Vitality Score</h3>
+                                <p style="font-size: 0.8rem; color: #aaa;">Based on sleep, diet & reps</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="gemini-monitor-section glass-panel" style="background: linear-gradient(135deg, rgba(255,0,122,0.1) 0%, rgba(20,20,30,0.5) 100%); border-color: rgba(255,0,122,0.3);">
+                    <div class="gemini-header">
+                        <svg class="gemini-icon" viewBox="0 0 24 24" fill="none" stroke="#ff007a" stroke-width="2" style="filter: drop-shadow(0 0 8px rgba(255,0,122,0.5));">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                        <h3 style="color: #fff;">Gemini Physiological Assessment</h3>
+                    </div>
+                    <div class="gemini-content">
+                        <p class="gemini-insight" id="gemini-health-text" style="border-left-color: #ff007a;">
+                            "Jubair, AI system analysis is pending initialization. Please wait while biometric data is processed from the Vault."
+                        </p>
+                    </div>
+                </section>
+
+                <div class="health-grid-row" style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    
+                    <section class="sleep-engine-section glass-panel" style="margin-bottom: 0;">
+                        <div class="sleep-header-actions" style="display: flex; justify-content: space-between; padding: 1.5rem 2rem 0; align-items: center;">
+                            <h2 style="color: #fff; font-size: 1.5rem; font-weight: 700;">Deep Sleep Recovery</h2>
+                            <button class="btn-icon-bg" id="btn-edit-sleep" title="Edit Sleep Log" style="background: rgba(255,255,255,0.05); border-radius: 8px; padding: 8px;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="sleep-engine-container" style="padding: 1.5rem 2rem 3rem;">
+                            <div class="sleep-info">
+                                <p style="font-size: 1rem; color: #ccc;">Target: <strong>8:30 PM</strong> to <strong>Dawn</strong></p>
+                                <div class="sleep-status-badge inactive" id="sleep-status-indicator" style="margin: 15px 0;">Engine Idle</div>
+                                
+                                <div class="sleep-stats-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px;">
+                                    <div class="stat-box" style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                                        <span class="stat-label" style="font-size: 0.8rem; color: #888; text-transform: uppercase;">Last Night</span>
+                                        <div class="stat-value" id="stat-last-sleep" style="font-size: 1.6rem; font-weight: 700; color: #fff;">0h 0m</div>
+                                    </div>
+                                    <div class="stat-box" style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                                        <span class="stat-label" style="font-size: 0.8rem; color: #888; text-transform: uppercase;">Sleep Debt</span>
+                                        <div class="stat-value" id="stat-sleep-debt" style="font-size: 1.6rem; font-weight: 700; color: #00ff88;">0 Hrs</div>
+                                    </div>
+                                    <div class="stat-box" style="grid-column: span 2; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;">
+                                        <div>
+                                            <span class="stat-label" style="font-size: 0.8rem; color: #888; text-transform: uppercase;">Sleep Quality</span>
+                                            <div style="font-size: 1.1rem; color: #00f0ff; font-weight: 600;">Excellent (REM optimal)</div>
+                                        </div>
+                                        <svg width="40" height="20" viewBox="0 0 100 30" fill="none" stroke="#00f0ff" stroke-width="3">
+                                            <path d="M0 15 L20 15 L30 5 L40 25 L50 15 L100 15"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="sleep-timer-column" style="display: flex; flex-direction: column; align-items: center; gap: 20px;">
+                                <div class="sleep-circle-wrapper" style="width: 220px; height: 220px;">
+                                    <svg class="sleep-ring-svg" viewBox="0 0 200 200">
+                                        <circle class="sleep-ring-bg" cx="100" cy="100" r="90"></circle>
+                                        <circle class="sleep-ring-progress" cx="100" cy="100" r="90" id="sleep-ring-fill"></circle>
+                                    </svg>
+                                    <div class="sleep-timer-content">
+                                        <div class="moon-icon" style="font-size: 2rem;">🌙</div>
+                                        <h2 id="current-sleep-time" style="font-size: 2.2rem;">00:00:00</h2>
+                                    </div>
+                                </div>
+                                <div class="sleep-controls" style="width: 100%;">
+                                    <button class="btn-sleep-action start full-width" id="btn-start-sleep">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                                        </svg> 
+                                        Initialize Sleep
+                                    </button>
+                                    <button class="btn-sleep-action wake full-width" id="btn-wake-up" style="display: none;">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="5"></circle>
+                                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                                        </svg> 
+                                        Wake Up
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="hydration-widget glass-panel" style="display: flex; flex-direction: column; padding: 2rem;">
+                        <div class="widget-header">
+                            <h3>Hydration Level</h3>
+                            <button class="btn-icon" id="btn-add-water" title="Log Glass">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <div class="water-visual" style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1rem;">
+                            <div class="water-bottle" style="width: 80px; height: 140px; border: 3px solid rgba(0,240,255,0.3); border-radius: 10px 10px 5px 5px; position: relative; overflow: hidden; border-top-width: 10px; border-top-color: rgba(0,240,255,0.8);">
+                                <div class="water-fill" id="water-fill-level" style="position: absolute; bottom: 0; left: 0; width: 100%; height: 0%; background: linear-gradient(180deg, #00f0ff, #0057ff); transition: height 0.5s ease;">
+                                    <div style="position: absolute; top: -5px; left: 0; width: 200%; height: 10px; background: rgba(255,255,255,0.3); border-radius: 50%; animation: wave 2s infinite linear;"></div>
+                                </div>
+                            </div>
+                            <div class="water-stats" style="text-align: center;">
+                                <h2 style="font-size: 2rem; font-weight: 800; color: #fff; line-height: 1;">
+                                    <span id="water-current">0</span><span style="font-size: 1rem; color: #888;"> / 10</span>
+                                </h2>
+                                <p style="font-size: 0.85rem; color: #00f0ff;">Glasses Today</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="health-grid-row" style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    
+                    <div class="meals-widget glass-panel" style="padding: 2rem;">
+                        <div class="widget-header border-bottom">
+                            <div>
+                                <h3>Nutrition & Diet Log</h3>
+                                <p style="font-size: 0.8rem; color: #aaa; margin-top: 5px;">Daily Budget Limit: <span id="budget-text-mini" style="color: #00ff88; font-weight: bold;">৳3500</span></p>
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <button class="btn-primary" id="btn-add-meal" style="padding: 0.4rem 1rem; font-size: 0.9rem;">+ Add Item</button>
+                            </div>
+                        </div>
+
+                        <div class="macro-tracker" style="display: flex; gap: 15px; margin: 1.5rem 0; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <div class="macro-box" style="flex: 1; background: rgba(0,0,0,0.2); padding: 12px; border-radius: 10px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span style="font-size: 0.85rem; color: #ffaa00; font-weight: 600;">Protein</span>
+                                    <span style="font-size: 0.85rem; color: #fff;">65g</span>
+                                </div>
+                                <div style="height: 6px; background: rgba(255,255,255,0.1); border-radius: 5px;"><div style="height: 100%; width: 70%; background: #ffaa00; border-radius: 5px;"></div></div>
+                            </div>
+                            <div class="macro-box" style="flex: 1; background: rgba(0,0,0,0.2); padding: 12px; border-radius: 10px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span style="font-size: 0.85rem; color: #00f0ff; font-weight: 600;">Carbs</span>
+                                    <span style="font-size: 0.85rem; color: #fff;">120g</span>
+                                </div>
+                                <div style="height: 6px; background: rgba(255,255,255,0.1); border-radius: 5px;"><div style="height: 100%; width: 50%; background: #00f0ff; border-radius: 5px;"></div></div>
+                            </div>
+                            <div class="macro-box" style="flex: 1; background: rgba(0,0,0,0.2); padding: 12px; border-radius: 10px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span style="font-size: 0.85rem; color: #ff007a; font-weight: 600;">Fats</span>
+                                    <span style="font-size: 0.85rem; color: #fff;">45g</span>
+                                </div>
+                                <div style="height: 6px; background: rgba(255,255,255,0.1); border-radius: 5px;"><div style="height: 100%; width: 80%; background: #ff007a; border-radius: 5px;"></div></div>
+                            </div>
+                        </div>
+                        
+                        <ul class="meal-list" id="dynamic-meal-list">
+                            </ul>
+                    </div>
+
+                    <div class="right-col-stack" style="display: flex; flex-direction: column; gap: 2rem;">
+                        
+                        <div class="fasting-widget glass-panel" style="padding: 2rem;">
+                            <div class="widget-header border-bottom">
+                                <h3>Fasting Schedule</h3>
+                                <span class="badge" style="background: rgba(0, 240, 255, 0.1); color: #00f0ff; border: 1px solid rgba(0,240,255,0.3);">Belly Fat Target</span>
+                            </div>
+                            
+                            <div class="fasting-timeline" style="margin: 1.5rem 0; text-align: center;">
+                                <div style="width: 100px; height: 100px; border-radius: 50%; border: 6px solid rgba(0,240,255,0.2); border-top-color: #00f0ff; border-right-color: #00f0ff; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 0 15px rgba(0,240,255,0.2);">
+                                    <span style="font-size: 1.5rem; font-weight: 800; color: #fff;">16</span>
+                                    <span style="font-size: 0.7rem; color: #00f0ff; text-transform: uppercase;">Hours</span>
+                                </div>
+                            </div>
+
+                            <div class="fasting-days" style="display: flex; justify-content: space-between; gap: 5px;">
+                                <div class="day-box fast-day active" id="fast-mon" style="flex: 1; text-align: center; padding: 10px 5px; border: 1px solid rgba(255,0,122,0.3); border-radius: 8px; background: rgba(255,0,122,0.1);">
+                                    <span class="day-name" style="display: block; font-weight: bold;">Mon</span>
+                                    <span class="fast-status" style="font-size: 0.7rem; color: #ff007a;">Fasting</span>
+                                    <input type="checkbox" class="fast-check" data-day="mon" checked style="display: none;">
+                                </div>
+                                <div class="day-box" style="flex: 1; text-align: center; padding: 10px 5px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; background: rgba(0,0,0,0.2);">
+                                    <span class="day-name" style="display: block; font-weight: bold;">Tue</span>
+                                </div>
+                                <div class="day-box" style="flex: 1; text-align: center; padding: 10px 5px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; background: rgba(0,0,0,0.2);">
+                                    <span class="day-name" style="display: block; font-weight: bold;">Wed</span>
+                                </div>
+                                <div class="day-box fast-day active" id="fast-thu" style="flex: 1; text-align: center; padding: 10px 5px; border: 1px solid rgba(255,0,122,0.3); border-radius: 8px; background: rgba(255,0,122,0.1);">
+                                    <span class="day-name" style="display: block; font-weight: bold;">Thu</span>
+                                    <span class="fast-status" style="font-size: 0.7rem; color: #ff007a;">Fasting</span>
+                                    <input type="checkbox" class="fast-check" data-day="thu" checked style="display: none;">
+                                </div>
+                                <div class="day-box" style="flex: 1; text-align: center; padding: 10px 5px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; background: rgba(0,0,0,0.2);">
+                                    <span class="day-name" style="display: block; font-weight: bold;">Fri</span>
+                                </div>
+                                <div class="day-box" style="flex: 1; text-align: center; padding: 10px 5px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; background: rgba(0,0,0,0.2);">
+                                    <span class="day-name" style="display: block; font-weight: bold;">Sat</span>
+                                </div>
+                                <div class="day-box" style="flex: 1; text-align: center; padding: 10px 5px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; background: rgba(0,0,0,0.2);">
+                                    <span class="day-name" style="display: block; font-weight: bold;">Sun</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rules-widget glass-panel" id="sugar-rule-box" style="padding: 2rem;">
+                            <div class="rule-box warning" style="display: flex; align-items: center; gap: 15px;">
+                                <div class="rule-icon" style="width: 50px; height: 50px; border-radius: 50%; background: rgba(255,51,102,0.2); color: #ff3366; display: flex; justify-content: center; align-items: center;">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                    </svg>
+                                </div>
+                                <div class="rule-text" style="flex: 1;">
+                                    <h4 style="color: #ff3366; font-size: 1rem; margin-bottom: 3px;">NO SUGAR RULE</h4>
+                                    <p style="font-size: 0.85rem; color: #ccc;">Avoid sweet drinks.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="sugar-toggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="health-grid-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    
+                    <div class="workout-widget glass-panel" style="padding: 2rem;">
+                        <div class="widget-header border-bottom">
+                            <h3>Fitness Analytics Matrix</h3>
+                            <button class="btn-text" id="btn-log-workout" style="background: rgba(255,0,122,0.1); padding: 5px 12px; border-radius: 20px;">+ Update Reps</button>
+                        </div>
+                        
+                        <div class="workout-stats" style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1.5rem;">
+                            
+                            <div class="workout-card pushups" style="padding: 1.5rem; background: rgba(0,0,0,0.3); border-radius: 12px; border-left: 4px solid #ff007a;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <span style="font-size: 1.5rem;">💪</span>
+                                        <h4 style="font-size: 1.1rem; color: #fff;">Push-Ups</h4>
+                                    </div>
+                                    <div class="rep-counter">
+                                        <span class="current-reps" id="val-pushups" style="font-size: 1.8rem; font-weight: 800; color: #ff007a;">0</span>
+                                        <span class="target-reps" style="color: #888;">/ 50</span>
+                                    </div>
+                                </div>
+                                <div class="workout-progress-bg" style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 5px;">
+                                    <div class="workout-progress-fill" id="fill-pushups" style="height: 100%; width: 0%; background: #ff007a; border-radius: 5px; transition: 0.5s;"></div>
+                                </div>
+                            </div>
+
+                            <div class="workout-card squats" style="padding: 1.5rem; background: rgba(0,0,0,0.3); border-radius: 12px; border-left: 4px solid #00f0ff;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <span style="font-size: 1.5rem;">🦵</span>
+                                        <h4 style="font-size: 1.1rem; color: #fff;">Squats</h4>
+                                    </div>
+                                    <div class="rep-counter">
+                                        <span class="current-reps" id="val-squats" style="font-size: 1.8rem; font-weight: 800; color: #00f0ff;">0</span>
+                                        <span class="target-reps" style="color: #888;">/ 50</span>
+                                    </div>
+                                </div>
+                                <div class="workout-progress-bg" style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 5px;">
+                                    <div class="workout-progress-fill" id="fill-squats" style="height: 100%; width: 0%; background: #00f0ff; border-radius: 5px; transition: 0.5s;"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="workout-card core" style="padding: 1.5rem; background: rgba(0,0,0,0.3); border-radius: 12px; border-left: 4px solid #00ff88;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <span style="font-size: 1.5rem;">🧘</span>
+                                        <h4 style="font-size: 1.1rem; color: #fff;">Core / Planks</h4>
+                                    </div>
+                                    <div class="rep-counter">
+                                        <span class="current-reps" id="val-core" style="font-size: 1.8rem; font-weight: 800; color: #00ff88;">0</span>
+                                        <span class="target-reps" style="color: #888;">/ 3 Min</span>
+                                    </div>
+                                </div>
+                                <div class="workout-progress-bg" style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 5px;">
+                                    <div class="workout-progress-fill" id="fill-core" style="height: 100%; width: 0%; background: #00ff88; border-radius: 5px; transition: 0.5s;"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="workout-card pullups" style="padding: 1.5rem; background: rgba(0,0,0,0.3); border-radius: 12px; border-left: 4px solid #ffaa00;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <span style="font-size: 1.5rem;">🧗</span>
+                                        <h4 style="font-size: 1.1rem; color: #fff;">Pull-Ups</h4>
+                                    </div>
+                                    <div class="rep-counter">
+                                        <span class="current-reps" id="val-pullups" style="font-size: 1.8rem; font-weight: 800; color: #ffaa00;">0</span>
+                                        <span class="target-reps" style="color: #888;">/ 15</span>
+                                    </div>
+                                </div>
+                                <div class="workout-progress-bg" style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 5px;">
+                                    <div class="workout-progress-fill" id="fill-pullups" style="height: 100%; width: 0%; background: #ffaa00; border-radius: 5px; transition: 0.5s;"></div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="balance-widget glass-panel" style="padding: 2rem;">
+                        <div class="widget-header border-bottom">
+                            <h3>Life & Mindset Balance</h3>
+                            <button class="btn-icon-bg" id="btn-edit-habits" title="Edit Habits" style="background: rgba(255,255,255,0.05); border-radius: 8px; padding: 8px;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                            </button>
+                        </div>
+                        
+                        <ul class="balance-list" id="dynamic-habit-list" style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1.2rem;">
+                            </ul>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="modal-meal-manager">
+        <div class="modal-box glass-panel">
+            <div class="modal-header">
+                <h3 id="meal-modal-title">Meal Database Manager</h3>
+                <button class="btn-close-modal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-manage-meal">
+                    <input type="hidden" id="meal-edit-id">
+                    <div class="input-group-row">
+                        <div class="input-group" style="flex: 1;">
+                            <label>Emoji</label>
+                            <input type="text" id="meal-emoji" placeholder="🍔" required maxlength="2" style="text-align: center; font-size: 1.5rem;">
+                        </div>
+                        <div class="input-group" style="flex: 4;">
+                            <label>Meal Title</label>
+                            <input type="text" id="meal-title" placeholder="e.g. Boiled Eggs" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Description & Macros</label>
+                        <input type="text" id="meal-desc" placeholder="e.g. 15g Protein, Good for muscle" required>
+                    </div>
+                    <div class="input-group-row">
+                        <div class="input-group" style="flex: 1;">
+                            <label>Color Accent</label>
+                            <select id="meal-color" class="custom-select" required>
+                                <option value="#ffaa00">Orange (Protein)</option>
+                                <option value="#00ff88">Green (Veggies)</option>
+                                <option value="#00f0ff">Cyan (Carbs/Light)</option>
+                                <option value="#7a00ff">Purple (Fats)</option>
+                                <option value="#ff007a">Magenta (Special)</option>
+                            </select>
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label>Est. Cost (৳)</label>
+                            <input type="number" id="meal-cost" placeholder="e.g. 20" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary full-width" style="background: linear-gradient(135deg, #00f0ff, #7a00ff);">Save Meal to Log</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-log-workout">
+        <div class="modal-box glass-panel">
+            <div class="modal-header">
+                <h3>Update Fitness Database</h3>
+                <button class="btn-close-modal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-log-workout">
+                    <div class="input-group">
+                        <label>Push-ups (Total Reps)</label>
+                        <input type="number" id="input-pushups" placeholder="Enter new total (e.g. 50)" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Squats (Total Reps)</label>
+                        <input type="number" id="input-squats" placeholder="Enter new total (e.g. 50)" required>
+                    </div>
+                    <div class="input-group-row">
+                        <div class="input-group" style="flex: 1;">
+                            <label>Core (Min)</label>
+                            <input type="number" id="input-core" placeholder="e.g. 3" required>
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label>Pull-ups (Reps)</label>
+                            <input type="number" id="input-pullups" placeholder="e.g. 15" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary full-width" style="background: linear-gradient(135deg, #ff007a, #ffaa00);">Sync Biometrics</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-edit-sleep">
+        <div class="modal-box glass-panel">
+            <div class="modal-header">
+                <h3>Override Sleep Engine</h3>
+                <button class="btn-close-modal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+            <div class="modal-body">
+                <p style="color: #aaa; margin-bottom: 1.5rem; font-size: 0.9rem;">Manually inject sleep duration if automatic engine was bypassed.</p>
+                <form id="form-edit-sleep">
+                    <div class="input-group-row">
+                        <div class="input-group" style="flex: 1;">
+                            <label>Hours</label>
+                            <input type="number" id="sleep-edit-h" placeholder="e.g. 7" required max="12">
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label>Minutes</label>
+                            <input type="number" id="sleep-edit-m" placeholder="e.g. 30" required max="59">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary full-width" style="background: linear-gradient(135deg, #00ff88, #00b3ff);">Inject Data</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-edit-habits">
+        <div class="modal-box glass-panel">
+            <div class="modal-header">
+                <h3>Configure Mental Habits</h3>
+                <button class="btn-close-modal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-manage-habit">
+                    <input type="hidden" id="habit-edit-id">
+                    <div class="input-group">
+                        <label>Habit Title</label>
+                        <input type="text" id="habit-title" placeholder="e.g. Read 10 Pages" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Description</label>
+                        <input type="text" id="habit-desc" placeholder="e.g. Personal growth" required>
+                    </div>
+                    <button type="submit" class="btn-primary full-width" style="background: linear-gradient(135deg, #00ff88, #7a00ff);">Save Habit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-log-water">
+        <div class="modal-box glass-panel">
+            <div class="modal-header">
+                <h3>Log Hydration</h3>
+                <button class="btn-close-modal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+            <div class="modal-body">
+                <p style="color: #aaa; margin-bottom: 1.5rem; font-size: 0.9rem;">Quick log glasses of water to maintain metabolic rates.</p>
+                <form id="form-log-water">
+                    <div class="input-group">
+                        <label>Number of Glasses (Current: <span id="water-modal-current">0</span>/10)</label>
+                        <input type="number" id="water-add-amount" placeholder="e.g. 1" required min="1" max="10">
+                    </div>
+                    <button type="submit" class="btn-primary full-width" style="background: linear-gradient(135deg, #00f0ff, #0057ff);">Update Fluid Level</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/diet.js"></script>
+</body>
+</html>

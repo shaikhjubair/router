@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Life Router | Ultimate Spiritual & Islamic Engine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/abstract-designs.css">
+    <link rel="stylesheet" href="css/spiritual.css">
+    <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+
+<link rel="apple-touch-icon" href="favicon.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Life Router">
+</head>
+<body>
+
+    <div class="abstract-bg-layer">
+        <div class="glow-orb orb-primary" style="background: radial-gradient(circle, #00ff88, transparent 65%);"></div>
+        <div class="glow-orb orb-secondary" style="background: radial-gradient(circle, #00f0ff, transparent 60%);"></div>
+        <div class="glow-orb orb-accent" style="background: radial-gradient(circle, #7a00ff, transparent 55%); opacity: 0.15; top: 60%; left: 30%;"></div>
+        <div class="glow-orb" style="background: radial-gradient(circle, #ffaa00, transparent 50%); opacity: 0.1; top: 20%; right: 40%; width: 40vw; height: 40vw; position: absolute; filter: blur(100px);"></div>
+        <div class="glass-grid-overlay"></div>
+    </div>
+
+    <div class="app-container">
+
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <h2>Life Router</h2>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="overview.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            <span>Overview</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="study.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                            <span>Study Tracker</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="skills.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                            <span>Skill Development</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="taskmanager.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span>Task & Timers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="expense.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                            <span>Expense Manager</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="diet.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                                <line x1="6" y1="1" x2="6" y2="4"></line>
+                                <line x1="10" y1="1" x2="10" y2="4"></line>
+                                <line x1="14" y1="1" x2="14" y2="4"></line>
+                            </svg>
+                            <span>Health & Diet</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="library.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                            <span>Library & Audio</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="spiritual.html" class="nav-link" style="color: #00ff88;">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="stroke: #00ff88;" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+                                <path d="M2 12h20"></path>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                            <span>Spiritual Engine</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="location.reload()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Lock System
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="topbar glass-panel-header">
+                <div class="search-bar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" placeholder="Search Surah, Dua, or Prayer times...">
+                </div>
+                
+                <div class="topbar-actions">
+                    <div class="location-badge" style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600; color: #aaa; background: rgba(255,255,255,0.05); padding: 0.6rem 1rem; border-radius: 50px; border: 1px solid rgba(255,255,255,0.1);">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00f0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        Dhaka, Bangladesh
+                    </div>
+                    <div class="gemini-status monitoring" style="border-color: #00ff88; color: #00ff88; background: rgba(0,255,136,0.1);">
+                        <span class="status-pulse" style="background-color: #00ff88;"></span>
+                        Spiritual Sync Active
+                    </div>
+                    <div class="user-profile">
+                        <div style="width: 48px; height: 48px; border-radius: 50%; background: #00ff88; display: flex; justify-content: center; align-items: center; color: #000; font-weight: bold; border: 2px solid #fff;">
+                            SJ
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-scroll-area spiritual-layout">
+                
+                <section class="page-header glass-panel" style="border-left-color: #00ff88; position: relative;">
+                    <div style="position: absolute; right: 2%; top: -10%; opacity: 0.05; pointer-events: none;">
+                        <svg width="300" height="300" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="0.5">
+                            <polygon points="50,5 90,25 90,75 50,95 10,75 10,25"></polygon>
+                            <polygon points="50,15 80,30 80,70 50,85 20,70 20,30"></polygon>
+                            <polygon points="50,25 70,35 70,65 50,75 30,65 30,35"></polygon>
+                            <circle cx="50" cy="50" r="20"></circle>
+                            <circle cx="50" cy="50" r="10"></circle>
+                            <line x1="50" y1="5" x2="50" y2="95"></line>
+                            <line x1="10" y1="25" x2="90" y2="75"></line>
+                            <line x1="10" y1="75" x2="90" y2="25"></line>
+                        </svg>
+                    </div>
+                    
+                    <div class="header-content-wrapper" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; width: 100%; gap: 2rem; position: relative; z-index: 2;">
+                        
+                        <div class="header-titles" style="flex: 1; min-width: 300px;">
+                            <div class="badge" style="background: rgba(0,255,136,0.1); color: #00ff88; border: 1px solid rgba(0,255,136,0.3); margin-bottom: 10px; display: inline-block;">Islamic Engine v3.0</div>
+                            <h1 style="font-family: 'Amiri', serif; font-size: 2.8rem; font-weight: 700; color: #fff; margin-bottom: 5px;">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</h1>
+                            <h2 style="font-size: 1.8rem; font-weight: 800; color: #e0d5e5; margin-bottom: 0.5rem;">Prayer & Fasting Command Center</h2>
+                            <p style="color: #aaa; font-size: 1rem; line-height: 1.6; max-width: 600px;">
+                                Track your daily Salah, manage your fasting routine with diet awareness, maintain your spiritual discipline, and let Gemini AI guide your path to success in both worlds.
+                            </p>
+                            
+                            <div class="quick-actions" style="margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: 1rem;">
+                                <button class="btn-primary" id="btn-hijri-cal" style="background: linear-gradient(135deg, #00ff88, #00b3ff); padding: 0.8rem 1.5rem; font-size: 0.95rem; color: #000; border-radius: 8px;">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                                    </svg>
+                                    View 365-Day Calendar
+                                </button>
+                                <button class="btn-primary" onclick="document.getElementById('modal-add-dua').classList.add('active')" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 0.8rem 1.5rem; font-size: 0.95rem; border-radius: 8px;">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    </svg>
+                                    Save Custom Dua
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="active-prayer-box" style="width: 380px; background: rgba(0,0,0,0.4); padding: 1.8rem; border-radius: 16px; border: 1px solid rgba(0,255,136,0.2); box-shadow: inset 0 2px 15px rgba(0,255,136,0.1);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                <h3 style="font-size: 1.1rem; color: #aaa; text-transform: uppercase; letter-spacing: 1px;">Current Waqt</h3>
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 8px rgba(0,255,136,0.5));">
+                                    <path d="M12 2v20"></path>
+                                    <path d="M8 22v-6a4 4 0 0 1 8 0v6"></path>
+                                    <path d="M4 22v-4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"></path>
+                                    <path d="M12 2l-3 4h6l-3-4z"></path>
+                                </svg>
+                            </div>
+                            <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; margin-bottom: 1.2rem;">
+                                <span id="current-prayer-name" style="font-size: 3rem; font-weight: 800; color: #00ff88; line-height: 1; text-transform: uppercase; letter-spacing: 2px;">Syncing...</span>
+                                <span id="current-prayer-time" style="font-size: 1.1rem; color: #fff; font-weight: 500;">Connecting to API...</span>
+                            </div>
+                            <div style="background: rgba(0,0,0,0.5); padding: 1.2rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;">
+                                <div style="display: flex; flex-direction: column;">
+                                    <span style="font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1px;">Time Remaining</span>
+                                    <span id="countdown-timer" style="font-size: 1.6rem; font-weight: 700; color: #ffaa00; font-variant-numeric: tabular-nums;">--:--:--</span>
+                                </div>
+                                <div style="text-align: right; border-left: 1px solid rgba(255,255,255,0.1); padding-left: 15px;">
+                                    <span style="font-size: 0.8rem; color: #888; text-transform: uppercase; display: block; letter-spacing: 1px;">Hijri Date</span>
+                                    <span id="hijri-date-display" style="font-size: 1rem; color: #00f0ff; font-weight: 600; display: block; margin-top: 5px;">Syncing...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="gemini-monitor-section glass-panel" style="background: linear-gradient(135deg, rgba(0,255,136,0.05) 0%, rgba(20,20,30,0.5) 100%); border-color: rgba(0,255,136,0.2); padding: 2rem;">
+                    <div class="gemini-header" style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem;">
+                        <svg class="gemini-icon" viewBox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 32px; height: 32px; filter: drop-shadow(0 0 10px rgba(0,255,136,0.6));">
+                            <path d="M12 2v20"></path>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M12 9a3 3 0 0 1 3 3"></path>
+                        </svg>
+                        <h3 style="color: #fff; font-size: 1.3rem;">Gemini AI Integration</h3>
+                    </div>
+                    <div class="gemini-content" style="padding-left: 3.8rem;">
+                        <p class="gemini-insight" id="gemini-spiritual-text" style="border-left-color: #00ff88; font-size: 1.1rem; line-height: 1.8; color: #e0d5e5; font-style: italic; border-left: 3px solid #00ff88; padding-left: 1.8rem; background: rgba(0,0,0,0.2); padding: 15px 20px; border-radius: 0 12px 12px 0;">
+                            "Initializing AI Spiritual & Diet Analysis. Please wait while live API data is processed..."
+                        </p>
+                    </div>
+                </section>
+
+                <section class="prayer-tracker-widget glass-panel" style="padding: 2.5rem; margin-bottom: 2rem;">
+                    <div class="widget-header border-bottom" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                        <div style="display: flex; align-items: center; gap: 1.2rem;">
+                            <h3 style="color: #fff; font-size: 1.6rem; font-weight: 800;">Daily Salah Matrix</h3>
+                            <span class="badge" style="background: rgba(0,240,255,0.1); color: #00f0ff; border: 1px solid rgba(0,240,255,0.3); padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; letter-spacing: 1px;">Aladhan API Sync Active</span>
+                        </div>
+                    </div>
+
+                    <div class="prayer-grid" id="prayer-cards-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem;">
+                        
+                        <div class="prayer-card" id="card-fajr" style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 1.8rem; position: relative; overflow: hidden;">
+                            <div style="position: absolute; top: 0; left: 0; width: 5px; height: 100%; background: #00f0ff; box-shadow: 0 0 20px #00f0ff;"></div>
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 8px rgba(0,240,255,0.6));">
+                                        <path d="M12 2v2"></path>
+                                        <path d="M12 20v2"></path>
+                                        <path d="M4.93 4.93l1.41 1.41"></path>
+                                        <path d="M17.66 17.66l1.41 1.41"></path>
+                                        <path d="M2 12h2"></path>
+                                        <path d="M20 12h2"></path>
+                                        <path d="M6.34 17.66l-1.41 1.41"></path>
+                                        <path d="M19.07 4.93l-1.41 1.41"></path>
+                                        <path d="M22 22H2"></path>
+                                        <path d="M16 22a4 4 0 0 0-8 0"></path>
+                                    </svg>
+                                    <div>
+                                        <h4 style="font-size: 1.4rem; color: #fff; font-weight: 800;">Fajr</h4>
+                                        <span style="font-size: 0.8rem; color: #00f0ff; background: rgba(0,240,255,0.1); padding: 3px 10px; border-radius: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Farz</span>
+                                    </div>
+                                </div>
+                                <label class="custom-checkbox prayer-checkbox">
+                                    <input type="checkbox" id="chk-fajr">
+                                    <span class="checkmark" style="width: 32px; height: 32px; border-width: 2px;"></span>
+                                </label>
+                            </div>
+                            <div class="prayer-times-info" style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.05);">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: #aaa; margin-bottom: 8px;">
+                                    <span>Waqt Starts:</span> <strong style="color: #fff; font-size: 1.05rem;">Syncing...</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: #aaa;">
+                                    <span>Waqt Ends:</span> <strong style="color: #ff3366; font-size: 1.05rem;">Syncing...</strong>
+                                </div>
+                            </div>
+                            <div class="custom-time-setter" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 15px;">
+                                <span style="font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 1px;">My Target Time</span>
+                                <button class="btn-set-time" onclick="SpiritualEngine.openTimeModal('Fajr')" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.3s;">
+                                    <span id="target-fajr">Set Time ⏱️</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="prayer-card" id="card-dhuhr" style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 1.8rem; position: relative; overflow: hidden;">
+                            <div style="position: absolute; top: 0; left: 0; width: 5px; height: 100%; background: #ffaa00; box-shadow: 0 0 20px #ffaa00;"></div>
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ffaa00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 8px rgba(255,170,0,0.6));">
+                                        <circle cx="12" cy="12" r="5"></circle>
+                                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                                    </svg>
+                                    <div>
+                                        <h4 style="font-size: 1.4rem; color: #fff; font-weight: 800;">Dhuhr</h4>
+                                        <span style="font-size: 0.8rem; color: #ffaa00; background: rgba(255,170,0,0.1); padding: 3px 10px; border-radius: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Farz</span>
+                                    </div>
+                                </div>
+                                <label class="custom-checkbox prayer-checkbox">
+                                    <input type="checkbox" id="chk-dhuhr">
+                                    <span class="checkmark" style="width: 32px; height: 32px; border-width: 2px;"></span>
+                                </label>
+                            </div>
+                            <div class="prayer-times-info" style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.05);">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: #aaa; margin-bottom: 8px;">
+                                    <span>Waqt Starts:</span> <strong style="color: #fff; font-size: 1.05rem;">Syncing...</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: #aaa;">
+                                    <span>Waqt Ends:</span> <strong style="color: #ff3366; font-size: 1.05rem;">Syncing...</strong>
+                                </div>
+                            </div>
+                            <div class="custom-time-setter" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 15px;">
+                                <span style="font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 1px;">My Target Time</span>
+                                <button class="btn-set-time" onclick="SpiritualEngine.openTimeModal('Dhuhr')" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.3s;">
+                                    <span id="target-dhuhr">Set Time ⏱️</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="prayer-card" id="card-asr" style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 1.8rem; position: relative; overflow: hidden;">
+                            <div style="position: absolute; top: 0; left: 0; width: 5px; height: 100%; background: #00ff88; box-shadow: 0 0 20px #00ff88;"></div>
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 8px rgba(0,255,136,0.6));">
+                                        <path d="M17.5 19H9a7 7 0 1 1 6.71-5h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                                        <path d="M22 10a3 3 0 0 0-3-3h-2.207a5.502 5.502 0 0 0-10.586 0H4a3 3 0 0 0 0 6h16a3 3 0 0 0 2-3Z" opacity="0.3"></path>
+                                    </svg>
+                                    <div>
+                                        <h4 style="font-size: 1.4rem; color: #fff; font-weight: 800;">Asr</h4>
+                                        <span style="font-size: 0.8rem; color: #00ff88; background: rgba(0,255,136,0.1); padding: 3px 10px; border-radius: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Farz</span>
+                                    </div>
+                                </div>
+                                <label class="custom-checkbox prayer-checkbox">
+                                    <input type="checkbox" id="chk-asr">
+                                    <span class="checkmark" style="width: 32px; height: 32px; border-width: 2px;"></span>
+                                </label>
+                            </div>
+                            <div class="prayer-times-info" style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.05);">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: #aaa; margin-bottom: 8px;">
+                                    <span>Waqt Starts:</span> <strong style="color: #fff; font-size: 1.05rem;">Syncing...</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: #aaa;">
+                                    <span>Waqt Ends:</span> <strong style="color: #ff3366; font-size: 1.05rem;">Syncing...</strong>
+                                </div>
+                            </div>
+                            <div class="custom-time-setter" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 15px;">
+                                <span style="font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 1px;">My Target Time</span>
+                                <button class="btn-set-time" onclick="SpiritualEngine.openTimeModal('Asr')" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.3s;">
+                                    <span id="target-asr">Set Time ⏱️</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="prayer-card" id="card-maghrib" style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 1.8rem; position: relative; overflow: hidden;">
+                            <div style="position: absolute; top: 0; left: 0; width: 5px; height: 100%; background: #ff007a; box-shadow: 0 0 20px #ff007a;"></div>
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ff007a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 8px rgba(255,0,122,0.6));">
+                                        <path d="M12 2v2"></path>
+                                        <path d="M4.93 4.93l1.41 1.41"></path>
+                                        <path d="M19.07 4.93l-1.41 1.41"></path>
+                                        <path d="M2 12h2"></path>
+                                        <path d="M20 12h2"></path>
+                                        <path d="M22 22H2"></path>
+                                        <path d="M16 22a4 4 0 0 0-8 0"></path>
+                                        <path d="M8 22v-3a4 4 0 0 1 8 0v3" opacity="0.4"></path>
+                                    </svg>
+                                    <div>
+                                        <h4 style="font-size: 1.4rem; color: #fff; font-weight: 800;">Maghrib</h4>
+                                        <span style="font-size: 0.8rem; color: #ff007a; background: rgba(255,0,122,0.1); padding: 3px 10px; border-radius: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Farz</span>
+                                    </div>
+                                </div>
+                                <label class="custom-checkbox prayer-checkbox">
+                                    <input type="checkbox" id="chk-maghrib">
+                                    <span class="checkmark" style="width: 32px; height: 32px; border-width: 2px;"></span>
+                                </label>
+                            </div>
+                            <div class="prayer-times-info" style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.05);">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: #aaa; margin-bottom: 8px;">
+                                    <span>Waqt Starts:</span> <strong style="color: #fff; font-size: 1.05rem;">Syncing...</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: #aaa;">
+                                    <span>Waqt Ends:</span> <strong style="color: #ff3366; font-size: 1.05rem;">Syncing...</strong>
+                                </div>
+                            </div>
+                            <div class="custom-time-setter" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 15px;">
+                                <span style="font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 1px;">My Target Time</span>
+                                <button class="btn-set-time" onclick="SpiritualEngine.openTimeModal('Maghrib')" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.3s;">
+                                    <span id="target-maghrib">Set Time ⏱️</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="prayer-card" id="card-isha" style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 1.8rem; position: relative; overflow: hidden;">
+                            <div style="position: absolute; top: 0; left: 0; width: 5px; height: 100%; background: #7a00ff; box-shadow: 0 0 20px #7a00ff;"></div>
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#7a00ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 8px rgba(122,0,255,0.6));">
+                                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                                        <circle cx="16" cy="5" r="1" fill="#7a00ff"></circle>
+                                        <circle cx="19" cy="8" r="1" fill="#7a00ff"></circle>
+                                    </svg>
+                                    <div>
+                                        <h4 style="font-size: 1.4rem; color: #fff; font-weight: 800;">Isha</h4>
+                                        <span style="font-size: 0.8rem; color: #7a00ff; background: rgba(122,0,255,0.1); padding: 3px 10px; border-radius: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Farz</span>
+                                    </div>
+                                </div>
+                                <label class="custom-checkbox prayer-checkbox">
+                                    <input type="checkbox" id="chk-isha">
+                                    <span class="checkmark" style="width: 32px; height: 32px; border-width: 2px;"></span>
+                                </label>
+                            </div>
+                            <div class="prayer-times-info" style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.05);">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: #aaa; margin-bottom: 8px;">
+                                    <span>Waqt Starts:</span> <strong style="color: #fff; font-size: 1.05rem;">Syncing...</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: #aaa;">
+                                    <span>Waqt Ends:</span> <strong style="color: #ff3366; font-size: 1.05rem;">Syncing...</strong>
+                                </div>
+                            </div>
+                            <div class="custom-time-setter" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 15px;">
+                                <span style="font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 1px;">My Target Time</span>
+                                <button class="btn-set-time" onclick="SpiritualEngine.openTimeModal('Isha')" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.3s;">
+                                    <span id="target-isha">Set Time ⏱️</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="prayer-card" id="card-tahajjud" style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 1.8rem; position: relative; overflow: hidden; opacity: 0.8;">
+                            <div style="position: absolute; top: 0; left: 0; width: 5px; height: 100%; background: #c8b8d8; box-shadow: 0 0 20px rgba(200,184,216,0.5);"></div>
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c8b8d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                                        <path d="M12 2v2" opacity="0.5"></path>
+                                    </svg>
+                                    <div>
+                                        <h4 style="font-size: 1.4rem; color: #fff; font-weight: 800;">Tahajjud</h4>
+                                        <span style="font-size: 0.8rem; color: #c8b8d8; background: rgba(255,255,255,0.1); padding: 3px 10px; border-radius: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Nafl</span>
+                                    </div>
+                                </div>
+                                <label class="custom-checkbox prayer-checkbox">
+                                    <input type="checkbox" id="chk-tahajjud">
+                                    <span class="checkmark" style="width: 32px; height: 32px; border-width: 2px;"></span>
+                                </label>
+                            </div>
+                            <div class="prayer-times-info" style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.05);">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: #aaa; margin-bottom: 8px;">
+                                    <span>Waqt Starts:</span> <strong style="color: #fff; font-size: 1.05rem;">Syncing...</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: #aaa;">
+                                    <span>Waqt Ends:</span> <strong style="color: #ff3366; font-size: 1.05rem;">Syncing...</strong>
+                                </div>
+                            </div>
+                            <div class="custom-time-setter" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 15px;">
+                                <span style="font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 1px;">My Target Time</span>
+                                <button class="btn-set-time" onclick="SpiritualEngine.openTimeModal('Tahajjud')" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.3s;">
+                                    <span id="target-tahajjud">Set Time ⏱️</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="prayer-card" id="card-ishraq" style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 1.8rem; position: relative; overflow: hidden; opacity: 0.8;">
+                            <div style="position: absolute; top: 0; left: 0; width: 5px; height: 100%; background: #c8b8d8; box-shadow: 0 0 20px rgba(200,184,216,0.5);"></div>
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c8b8d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 2v2"></path>
+                                        <path d="M4.93 4.93l1.41 1.41"></path>
+                                        <path d="M22 22H2"></path>
+                                        <path d="M16 22a4 4 0 0 0-8 0"></path>
+                                    </svg>
+                                    <div>
+                                        <h4 style="font-size: 1.4rem; color: #fff; font-weight: 800;">Ishraq</h4>
+                                        <span style="font-size: 0.8rem; color: #c8b8d8; background: rgba(255,255,255,0.1); padding: 3px 10px; border-radius: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Nafl</span>
+                                    </div>
+                                </div>
+                                <label class="custom-checkbox prayer-checkbox">
+                                    <input type="checkbox" id="chk-ishraq">
+                                    <span class="checkmark" style="width: 32px; height: 32px; border-width: 2px;"></span>
+                                </label>
+                            </div>
+                            <div class="prayer-times-info" style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.05);">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: #aaa; margin-bottom: 8px;">
+                                    <span>Waqt Starts:</span> <strong style="color: #fff; font-size: 1.05rem;">Syncing...</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: #aaa;">
+                                    <span>Waqt Ends:</span> <strong style="color: #ff3366; font-size: 1.05rem;">Syncing...</strong>
+                                </div>
+                            </div>
+                            <div class="custom-time-setter" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 15px;">
+                                <span style="font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 1px;">My Target Time</span>
+                                <button class="btn-set-time" onclick="SpiritualEngine.openTimeModal('Ishraq')" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.3s;">
+                                    <span id="target-ishraq">Set Time ⏱️</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="prayer-card" id="card-chasht" style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 1.8rem; position: relative; overflow: hidden; opacity: 0.8;">
+                            <div style="position: absolute; top: 0; left: 0; width: 5px; height: 100%; background: #c8b8d8; box-shadow: 0 0 20px rgba(200,184,216,0.5);"></div>
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c8b8d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="5"></circle>
+                                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                                    </svg>
+                                    <div>
+                                        <h4 style="font-size: 1.4rem; color: #fff; font-weight: 800;">Chasht</h4>
+                                        <span style="font-size: 0.8rem; color: #c8b8d8; background: rgba(255,255,255,0.1); padding: 3px 10px; border-radius: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Nafl</span>
+                                    </div>
+                                </div>
+                                <label class="custom-checkbox prayer-checkbox">
+                                    <input type="checkbox" id="chk-chasht">
+                                    <span class="checkmark" style="width: 32px; height: 32px; border-width: 2px;"></span>
+                                </label>
+                            </div>
+                            <div class="prayer-times-info" style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.05);">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: #aaa; margin-bottom: 8px;">
+                                    <span>Waqt Starts:</span> <strong style="color: #fff; font-size: 1.05rem;">Syncing...</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: #aaa;">
+                                    <span>Waqt Ends:</span> <strong style="color: #ff3366; font-size: 1.05rem;">Syncing...</strong>
+                                </div>
+                            </div>
+                            <div class="custom-time-setter" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 15px;">
+                                <span style="font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 1px;">My Target Time</span>
+                                <button class="btn-set-time" onclick="SpiritualEngine.openTimeModal('Chasht')" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.3s;">
+                                    <span id="target-chasht">Set Time ⏱️</span>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <div class="spiritual-grid-row" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    
+                    <section class="fasting-engine-widget glass-panel" style="padding: 2.5rem; background: linear-gradient(135deg, rgba(20,20,30,0.8), rgba(10,10,15,0.9));">
+                        <div class="widget-header border-bottom" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <h3 style="color: #fff; font-size: 1.5rem; font-weight: 800;">Fasting (Roja) Hub</h3>
+                            <div style="display: flex; align-items: center; gap: 15px; background: rgba(0,0,0,0.4); padding: 10px 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                                <span style="font-size: 1rem; color: #aaa; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Fasting Today?</span>
+                                <label class="toggle-switch" style="position: relative; display: inline-block; width: 60px; height: 32px;">
+                                    <input type="checkbox" id="roja-toggle" style="opacity: 0; width: 0; height: 0;">
+                                    <span class="slider" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(255,255,255,0.1); border-radius: 34px; border: 1px solid rgba(255,255,255,0.2); transition: 0.4s;">
+                                        <span class="slider-knob" style="position: absolute; height: 24px; width: 24px; left: 4px; bottom: 3px; background-color: #888; border-radius: 50%; transition: 0.4s;"></span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 2rem;">
+                            <h4 style="font-size: 1rem; color: #fff; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;">30-Day Fasting Matrix</h4>
+                            <div style="display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px;">
+                                <div style="aspect-ratio: 1; background: rgba(0,255,136,0.2); border: 1px solid #00ff88; border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #00ff88; font-size: 0.8rem; font-weight: bold;">1</div>
+                                <div style="aspect-ratio: 1; background: rgba(0,255,136,0.2); border: 1px solid #00ff88; border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #00ff88; font-size: 0.8rem; font-weight: bold;">2</div>
+                                <div style="aspect-ratio: 1; background: rgba(0,255,136,0.2); border: 1px solid #00ff88; border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #00ff88; font-size: 0.8rem; font-weight: bold;">3</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">4</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">5</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">6</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">7</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">8</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">9</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">10</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">11</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">12</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">13</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">14</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">15</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">16</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">17</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">18</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">19</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">20</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">21</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">22</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">23</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">24</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">25</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">26</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">27</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">28</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">29</div>
+                                <div style="aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; justify-content: center; align-items: center; color: #666; font-size: 0.8rem;">30</div>
+                            </div>
+                        </div>
+
+                        <div class="roja-times" style="display: flex; gap: 1.5rem; margin-bottom: 2rem;">
+                            <div style="flex: 1; background: rgba(0,240,255,0.05); border: 1px solid rgba(0,240,255,0.2); padding: 1.5rem; border-radius: 12px; text-align: center; position: relative; overflow: hidden;">
+                                <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#00f0ff" stroke-width="1.5" style="margin-bottom: 10px; opacity: 0.8;">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                                </svg>
+                                <h4 style="font-size: 1rem; color: #aaa; text-transform: uppercase; letter-spacing: 1px;">Sehri Ends</h4>
+                                <strong id="sehri-time" style="font-size: 2rem; font-weight: 800; color: #00f0ff; display: block; margin-top: 5px;">Syncing...</strong>
+                            </div>
+                            <div style="flex: 1; background: rgba(255,170,0,0.05); border: 1px solid rgba(255,170,0,0.2); padding: 1.5rem; border-radius: 12px; text-align: center; position: relative; overflow: hidden;">
+                                <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#ffaa00" stroke-width="1.5" style="margin-bottom: 10px; opacity: 0.8;">
+                                    <circle cx="12" cy="12" r="5"></circle>
+                                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                                </svg>
+                                <h4 style="font-size: 1rem; color: #aaa; text-transform: uppercase; letter-spacing: 1px;">Iftar Starts</h4>
+                                <strong id="iftar-time" style="font-size: 2rem; font-weight: 800; color: #ffaa00; display: block; margin-top: 5px;">Syncing...</strong>
+                            </div>
+                        </div>
+
+                        <div class="diet-recommendation" style="background: rgba(0,0,0,0.5); padding: 1.8rem; border-radius: 16px; border-left: 4px solid #00ff88; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                            <h4 style="font-size: 1.2rem; font-weight: 800; color: #fff; margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                Budget Diet Recommendations
+                            </h4>
+                            <p style="font-size: 1rem; color: #e0d5e5; line-height: 1.7; margin-bottom: 15px;">
+                                Based on your <strong>৳3500</strong> monthly budget limit, you cannot afford expensive outside Iftar. <br><br>
+                                <strong>Sehri:</strong> Focus on Doi-Chira and Bananas. It retains water and is highly cost-effective.<br>
+                                <strong>Iftar:</strong> Rely on Dates (Khejur) and your regular Mess Food. Avoid fried items completely to maintain physical stamina and budget.
+                            </p>
+                            <button class="btn-primary" onclick="window.location.href='diet.html'" style="background: rgba(0,255,136,0.1); border: 1px solid rgba(0,255,136,0.3); color: #00ff88; padding: 0.6rem 1.2rem; font-size: 0.9rem; border-radius: 8px;">View Detailed ৳3500 Diet Plan</button>
+                        </div>
+                    </section>
+
+                    <section class="quran-tracker-widget glass-panel" style="padding: 2.5rem;">
+                        <div class="widget-header border-bottom" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <h3 style="color: #fff; font-size: 1.5rem; font-weight: 800;">Quran Recitation</h3>
+                                <span class="badge" style="background: rgba(122,0,255,0.1); color: #7a00ff; border: 1px solid rgba(122,0,255,0.3); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem;">114 Surahs Database</span>
+                            </div>
+                            <button class="btn-icon" id="btn-add-quran-log" onclick="document.getElementById('modal-update-quran').classList.add('active')" title="Log Recitation Progress" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 10px; color: #fff; cursor: pointer; transition: 0.3s;">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </button>
+                        </div>
+
+                        <div id="quran-list-container" style="display: flex; flex-direction: column; gap: 1.2rem; min-height: 300px;">
+                            <div style="text-align: center; padding: 3rem 0; color: #666; background: rgba(0,0,0,0.2); border: 1px dashed rgba(255,255,255,0.1); border-radius: 12px;">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 15px; opacity: 0.5;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                                <p style="font-size: 1rem;">No Surahs tracked yet.</p>
+                                <p style="font-size: 0.85rem; margin-top: 5px;">Click the '+' button to log your progress.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <div class="spiritual-grid-row" style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem;">
+                    
+                    <section class="tasbeeh-widget glass-panel" style="padding: 2.5rem; display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden;">
+                        <div style="position: absolute; top: -50px; left: -50px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(122,0,255,0.1), transparent 70%); border-radius: 50%; pointer-events: none;"></div>
+                        
+                        <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; position: relative; z-index: 2;">
+                            <h3 style="color: #fff; font-size: 1.5rem; font-weight: 800;">Digital Tasbeeh</h3>
+                            <button class="btn-text" id="btn-reset-tasbeeh" style="color: #ff007a; font-size: 0.9rem; font-weight: 700; border: 1px solid rgba(255,0,122,0.3); padding: 6px 15px; border-radius: 20px; background: rgba(255,0,122,0.1); cursor: pointer; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px;">Reset Zero</button>
+                        </div>
+                        
+                        <div class="tasbeeh-circle" style="width: 250px; height: 250px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(122,0,255,0.4), rgba(5,10,20,0.9)); border: 6px solid #7a00ff; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 40px rgba(122,0,255,0.4), inset 0 0 30px rgba(122,0,255,0.5); cursor: pointer; user-select: none; transition: transform 0.1s, box-shadow 0.1s; position: relative; z-index: 2;" id="tasbeeh-button">
+                            <div style="position: absolute; width: 90%; height: 90%; border-radius: 50%; border: 1px dashed rgba(255,255,255,0.2); pointer-events: none; animation: spin 30s linear infinite;"></div>
+                            
+                            <span id="tasbeeh-count" style="font-size: 5.5rem; font-weight: 900; color: #fff; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 5px 15px rgba(0,0,0,0.8);">0</span>
+                            <span style="font-size: 0.9rem; color: #c8b8d8; text-transform: uppercase; letter-spacing: 3px; margin-top: 15px; font-weight: 600;">Count</span>
+                        </div>
+                        <p style="font-size: 0.95rem; color: #888; margin-top: 2.5rem; text-align: center; background: rgba(0,0,0,0.3); padding: 10px 20px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.05);">Tap the circle to increase Zikr count.</p>
+                    </section>
+
+                    <section class="dua-widget glass-panel" style="padding: 2.5rem;">
+                        <div class="widget-header border-bottom" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                            <h3 style="color: #fff; font-size: 1.5rem; font-weight: 800;">My Daily Duas</h3>
+                            <button class="btn-primary" onclick="document.getElementById('modal-add-dua').classList.add('active')" style="background: rgba(0,240,255,0.1); color: #00f0ff; border: 1px solid rgba(0,240,255,0.3); padding: 0.6rem 1.2rem; font-size: 0.95rem; border-radius: 8px; cursor: pointer; font-weight: 700;">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 5px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                Add Dua
+                            </button>
+                        </div>
+                        
+                        <ul class="dua-list" id="dynamic-dua-list" style="display: flex; flex-direction: column; gap: 1.2rem; min-height: 300px;">
+                            </ul>
+                    </section>
+
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="modal-set-prayer-time">
+        <div class="modal-box glass-panel" style="background: rgba(15,10,22,0.98); border-radius: 24px; padding: 3.5rem; max-width: 450px; box-shadow: 0 30px 60px rgba(0,0,0,0.9), 0 0 40px rgba(0,255,136,0.2);">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 1.5rem;">
+                <h3 style="font-size: 1.6rem; font-weight: 800; color: #fff; letter-spacing: 0.5px;">Set Target Time</h3>
+                <button class="btn-close-modal" onclick="document.getElementById('modal-set-prayer-time').classList.remove('active')" style="background: rgba(255,255,255,0.05); border: none; padding: 10px; border-radius: 50%; color: #888; cursor: pointer; transition: 0.3s;">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form-set-prayer-time" style="display: flex; flex-direction: column; gap: 1.8rem;">
+                    <input type="hidden" id="prayer-name-id">
+                    <p style="color: #aaa; font-size: 1rem; line-height: 1.6; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; border-left: 3px solid #00ff88;">
+                        Set the exact time you plan to pray <strong id="display-modal-prayer-name" style="color:#00ff88; text-transform: uppercase;">Fajr</strong> today. The system will remind you.
+                    </p>
+                    
+                    <div class="input-group" style="display: flex; flex-direction: column; gap: 0.8rem;">
+                        <label style="font-size: 0.95rem; color: #c4d4cc; text-transform: uppercase; font-weight: 700; letter-spacing: 1px;">Select Time</label>
+                        <input type="time" id="prayer-custom-time" required style="padding: 1.5rem; background: rgba(0,0,0,0.6); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; color: #fff; font-size: 1.4rem; cursor: pointer; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);">
+                    </div>
+                    
+                    <button type="submit" class="btn-primary full-width" style="margin-top: 1.5rem; padding: 1.5rem; background: linear-gradient(135deg, #00ff88, #00b3ff); border: none; border-radius: 12px; color: #000; font-weight: 800; font-size: 1.1rem; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 10px 20px rgba(0,255,136,0.3);">
+                        Save Target Time
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-update-quran">
+        <div class="modal-box glass-panel" style="background: rgba(15,10,22,0.98); border-radius: 24px; padding: 3.5rem; max-width: 550px; box-shadow: 0 30px 60px rgba(0,0,0,0.9), 0 0 40px rgba(0,240,255,0.2);">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 1.5rem;">
+                <h3 style="font-size: 1.6rem; font-weight: 800; color: #fff; letter-spacing: 0.5px;">Log Quran Progress</h3>
+                <button class="btn-close-modal" onclick="document.getElementById('modal-update-quran').classList.remove('active')" style="background: rgba(255,255,255,0.05); border: none; padding: 10px; border-radius: 50%; color: #888; cursor: pointer; transition: 0.3s;">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form-update-quran" style="display: flex; flex-direction: column; gap: 1.8rem;">
+                    <p style="color: #aaa; font-size: 1rem; line-height: 1.6; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; border-left: 3px solid #00f0ff;">
+                        Update your daily recitation. You can add new ayahs read today, or manually override the total count for the surah.
+                    </p>
+                    
+                    <div class="input-group" style="display: flex; flex-direction: column; gap: 0.8rem;">
+                        <label style="font-size: 0.95rem; color: #c4d4cc; text-transform: uppercase; font-weight: 700; letter-spacing: 1px;">Surah Name</label>
+                        <input type="text" id="quran-surah-input" placeholder="e.g. Al-Mulk" required style="padding: 1.4rem; background: rgba(0,0,0,0.6); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; color: #fff; font-size: 1.1rem; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);">
+                    </div>
+                    
+                    <div class="input-group-row" style="display: flex; gap: 1.5rem;">
+                        <div class="input-group" style="flex: 1; display: flex; flex-direction: column; gap: 0.8rem;">
+                            <label style="font-size: 0.95rem; color: #c4d4cc; text-transform: uppercase; font-weight: 700; letter-spacing: 1px;">+ Add Ayahs</label>
+                            <input type="number" id="quran-add-ayah" placeholder="e.g. 5" style="padding: 1.4rem; background: rgba(0,0,0,0.6); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; color: #fff; font-size: 1.1rem; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);">
+                        </div>
+                        <div class="input-group" style="flex: 1; display: flex; flex-direction: column; gap: 0.8rem;">
+                            <label style="font-size: 0.95rem; color: #c4d4cc; text-transform: uppercase; font-weight: 700; letter-spacing: 1px;">Set Total</label>
+                            <input type="number" id="quran-set-ayah" placeholder="Override" style="padding: 1.4rem; background: rgba(0,0,0,0.6); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; color: #fff; font-size: 1.1rem; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary full-width" style="margin-top: 1.5rem; padding: 1.5rem; background: linear-gradient(135deg, #00f0ff, #7a00ff); border: none; border-radius: 12px; color: #fff; font-weight: 800; font-size: 1.1rem; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 10px 20px rgba(0,240,255,0.3);">
+                        Update Progress Log
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-add-dua">
+        <div class="modal-box glass-panel" style="background: rgba(15,10,22,0.98); border-radius: 24px; padding: 3.5rem; max-width: 550px; box-shadow: 0 30px 60px rgba(0,0,0,0.9), 0 0 40px rgba(122,0,255,0.2);">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 1.5rem;">
+                <h3 style="font-size: 1.6rem; font-weight: 800; color: #fff; letter-spacing: 0.5px;">Add Custom Dua</h3>
+                <button class="btn-close-modal" onclick="document.getElementById('modal-add-dua').classList.remove('active')" style="background: rgba(255,255,255,0.05); border: none; padding: 10px; border-radius: 50%; color: #888; cursor: pointer; transition: 0.3s;">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="form-add-dua" style="display: flex; flex-direction: column; gap: 1.8rem;">
+                    
+                    <div class="input-group" style="display: flex; flex-direction: column; gap: 0.8rem;">
+                        <label style="font-size: 0.95rem; color: #c4d4cc; text-transform: uppercase; font-weight: 700; letter-spacing: 1px;">Arabic Text</label>
+                        <input type="text" id="dua-arabic" placeholder="e.g. رَبِّ زِدْنِي عِلْمًا" required style="padding: 1.5rem; background: rgba(0,0,0,0.6); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; color: #fff; font-size: 1.6rem; text-align: right; font-family: 'Amiri', serif; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);">
+                    </div>
+                    
+                    <div class="input-group" style="display: flex; flex-direction: column; gap: 0.8rem;">
+                        <label style="font-size: 0.95rem; color: #c4d4cc; text-transform: uppercase; font-weight: 700; letter-spacing: 1px;">Meaning & Context</label>
+                        <textarea id="dua-meaning" rows="3" placeholder="e.g. O Allah, increase me in knowledge. (For studies)" required style="padding: 1.5rem; background: rgba(0,0,0,0.6); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; color: #fff; font-size: 1.05rem; resize: none; font-family: 'Poppins', sans-serif; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary full-width" style="margin-top: 1.5rem; padding: 1.5rem; background: linear-gradient(135deg, #00f0ff, #7a00ff); border: none; border-radius: 12px; color: #fff; font-weight: 800; font-size: 1.1rem; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 10px 20px rgba(122,0,255,0.3);">
+                        Save Dua to Collection
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-hijri-calendar">
+        <div class="modal-box glass-panel" style="background: rgba(15,10,22,0.98); border-radius: 24px; padding: 3.5rem; max-width: 600px; box-shadow: 0 30px 60px rgba(0,0,0,0.9), 0 0 40px rgba(122,0,255,0.2);">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 1.5rem;">
+                <h3 style="font-size: 1.6rem; font-weight: 800; color: #fff; letter-spacing: 0.5px;">Dhaka 365-Day Times</h3>
+                <button class="btn-close-modal" onclick="document.getElementById('modal-hijri-calendar').classList.remove('active')" style="background: rgba(255,255,255,0.05); border: none; padding: 10px; border-radius: 50%; color: #888; cursor: pointer; transition: 0.3s;">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body" style="text-align: center; color: #aaa; padding: 2rem 0;">
+                <svg viewBox="0 0 24 24" width="80" height="80" fill="none" stroke="#7a00ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 25px; filter: drop-shadow(0 0 10px rgba(122,0,255,0.5));">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: #c4d4cc;">
+                    The complete 365-day Dhaka calendar database is actively syncing with the <strong style="color: #00f0ff;">Aladhan Global API</strong> in the background. Your daily prayer times and Roja schedule will update automatically.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/spiritual.js"></script>
+    
+</body>
+</html>

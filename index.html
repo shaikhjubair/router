@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Life Router | Secure Access</title>
+    
+    <!-- Google Fonts: Poppins for modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/login.css">
+    <script src="js/auth.js"></script>
+    <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+
+<link rel="apple-touch-icon" href="favicon.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Life Router">
+</head>
+<body>
+
+    <!-- BACKGROUND ANIMATIONS -->
+    <div class="background-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <canvas id="particles"></canvas>
+    </div>
+
+    <!-- MAIN INTERFACE -->
+    <div class="main-wrapper">
+        <div class="glass-container">
+            
+            <!-- LEFT PANEL: MOTIVATION -->
+            <div class="motivation-panel">
+                <div class="system-badge">Shaikh Jubair inspired by Ev Star</div>
+                
+                <h1 class="title-main">
+                    Constructing The <br>
+                    <span class="title-highlight">Tech Empire</span>
+                </h1>
+                
+                <p class="quote">
+                    "Success is not an accident. It is hard work, perseverance, learning, studying, sacrifice, and most of all, love of what you are doing or learning to do."
+                </p>
+                
+            </div>
+
+            <!-- RIGHT PANEL: LOGIN -->
+            <div class="login-panel">
+                <div class="login-box">
+                    
+                    <div class="login-header">
+                        <h2>Welcome Back</h2>
+                        <h3>Jubair</h3>
+                        <p>Enter Master Password to Access Router</p>
+                    </div>
+
+                    <form id="login-form" onsubmit="handleLogin(event)">
+                        <div class="input-group">
+                            <label for="master-password">AUTHENTICATION KEY</label>
+                            <input 
+                                type="password" 
+                                id="master-password" 
+                                class="password-input" 
+                                placeholder="••••••••••••" 
+                                required
+                                autocomplete="off"
+                            >
+                            <div id="error-msg">Incorrect Authentication Key!</div>
+                        </div>
+
+                        <button type="submit" class="login-btn">Initialize System</button>
+                    </form>
+
+                    <div class="secure-note">
+                        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+                        End-to-End Encrypted Node
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

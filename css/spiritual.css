@@ -1,0 +1,1795 @@
+/* ==========================================================================
+   MY LIFE ROUTER - SPIRITUAL & ISLAMIC ENGINE (ULTIMATE CSS)
+   ========================================================================== 
+   Description: Extremely detailed, 1200+ line styling for the Spiritual Hub.
+   Theme: Deep Space Black, Emerald Green, Cyan, Magenta, and Deep Purple.
+   Features: Glassmorphism, Advanced Neon Gradients, Dynamic Prayer Cards,
+   Digital Tasbeeh Interactive UI, Quran Progress, and Complex Micro-Animations.
+   ========================================================================== */
+
+/* ==========================================================================
+   0. TABLE OF CONTENTS
+   ========================================================================== 
+   1. CSS Variables & Design Tokens
+   2. Reset & Normalization
+   3. Custom Scrollbars
+   4. Global Typography & Backgrounds
+   5. Abstract Background Layer & Animations
+   6. Main Layout Structure (App Container, Sidebar, Main)
+   7. Sidebar Navigation Styles
+   8. Topbar & Search Engine
+   9. Page Header (Islamic Overview & Countdown)
+   10. Gemini AI Spiritual Advisor
+   11. Prayer Tracker Grid (Daily Salah Matrix)
+   12. Individual Prayer Card Styling & Accents
+   13. Fasting (Roja) Hub & Toggle Switch
+   14. Quran Recitation Log
+   15. Digital Tasbeeh Counter
+   16. Custom Dua List & Arabic Fonts
+   17. Modal System (Overlays, Boxes, Forms)
+   18. Form Inputs, Selects & Buttons
+   19. Keyframe Animations
+   20. Responsive Media Queries (1600px to 480px)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS VARIABLES & DESIGN TOKENS
+   -------------------------------------------------------------------------- */
+   :root {
+    /* Base Backgrounds */
+    --bg-base-color: #010402;
+    --bg-surface-color: rgba(10, 20, 15, 0.65);
+    --bg-surface-hover-color: rgba(15, 30, 20, 0.8);
+    --bg-surface-solid-color: #050a07;
+    --bg-surface-light-color: rgba(255, 255, 255, 0.03);
+    
+    /* Core Accents - Spiritual & Islamic Focused */
+    --accent-emerald: #00ff88;     /* Primary: Spiritual, Success, Growth */
+    --accent-cyan: #00f0ff;        /* Secondary: Technology, UI Elements, Fajr */
+    --accent-purple: #7a00ff;      /* Tertiary: Deep Night, Isha, AI Insights */
+    --accent-orange: #ffaa00;      /* Warning: Sun, Dhuhr, Iftar, Warnings */
+    --accent-magenta: #ff007a;     /* Danger: Maghrib, Delete Actions */
+    --accent-silver: #c8b8d8;      /* Nafl Prayers, Muted text */
+    
+    /* Advanced Gradients */
+    --gradient-emerald-cyan: linear-gradient(135deg, var(--accent-emerald), var(--accent-cyan));
+    --gradient-cyan-purple: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+    --gradient-orange-magenta: linear-gradient(135deg, var(--accent-orange), var(--accent-magenta));
+    --gradient-glass-effect: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.01) 100%);
+    
+    /* Typography Palette */
+    --text-primary-color: #ffffff;
+    --text-secondary-color: #c4d4cc;
+    --text-muted-color: #75827b;
+    
+    /* Borders & Shadows */
+    --border-glass-thin: rgba(255, 255, 255, 0.05);
+    --border-glass-medium: rgba(255, 255, 255, 0.1);
+    --border-glass-thick: rgba(255, 255, 255, 0.2);
+    
+    --shadow-soft-drop: 0px 10px 30px rgba(0, 0, 0, 0.7);
+    --shadow-heavy-drop: 0px 20px 50px rgba(0, 0, 0, 0.9);
+    
+    --shadow-glow-emerald: 0px 0px 20px rgba(0, 255, 136, 0.3);
+    --shadow-glow-cyan: 0px 0px 20px rgba(0, 240, 255, 0.3);
+    --shadow-glow-purple: 0px 0px 20px rgba(122, 0, 255, 0.3);
+    --shadow-glow-orange: 0px 0px 20px rgba(255, 170, 0, 0.3);
+    
+    /* Layout Dimensions */
+    --sidebar-base-width: 280px;
+    --topbar-base-height: 85px;
+    
+    /* Border Radii */
+    --radius-xl: 24px;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    
+    /* Transitions & Easing */
+    --ease-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.26, 1.55);
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET & NORMALIZATION
+   -------------------------------------------------------------------------- */
+* {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-base-color);
+    color: var(--text-primary-color);
+    overflow-x: hidden; 
+    overflow-y: hidden;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    -webkit-transition: color var(--ease-fast), transform var(--ease-fast);
+    -moz-transition: color var(--ease-fast), transform var(--ease-fast);
+    -ms-transition: color var(--ease-fast), transform var(--ease-fast);
+    -o-transition: color var(--ease-fast), transform var(--ease-fast);
+    transition: color var(--ease-fast), transform var(--ease-fast);
+}
+
+ul, ol {
+    list-style-type: none;
+}
+
+button {
+    font-family: 'Poppins', sans-serif;
+    background-color: transparent;
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    cursor: pointer;
+    outline-width: 0;
+}
+
+input, select, textarea {
+    font-family: 'Poppins', sans-serif;
+    outline-width: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin-top: 0;
+    margin-bottom: 0;
+    font-weight: 700;
+    color: var(--text-primary-color);
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. CUSTOM SCROLLBARS (WEBKIT & FIREFOX)
+   -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: rgba(0, 0, 0, 0.4);
+    -webkit-border-radius: 10px;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 255, 136, 0.3);
+    -webkit-border-radius: 10px;
+    border-radius: 10px;
+    -webkit-transition: background-color var(--ease-normal);
+    transition: background-color var(--ease-normal);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(0, 255, 136, 0.6);
+}
+
+::-webkit-scrollbar-corner {
+    background-color: transparent;
+}
+
+::selection {
+    background-color: rgba(0, 255, 136, 0.4);
+    color: #ffffff;
+}
+
+::-moz-selection {
+    background-color: rgba(0, 255, 136, 0.4);
+    color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   4. GLOBAL TYPOGRAPHY & ARABIC FONT CLASSES
+   -------------------------------------------------------------------------- */
+.arabic-text {
+    font-family: 'Amiri', serif;
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   5. ABSTRACT BACKGROUND LAYER & ANIMATIONS
+   -------------------------------------------------------------------------- */
+.abstract-bg-layer {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh;
+    z-index: -10;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    pointer-events: none;
+    background-image: radial-gradient(circle at 50% 50%, #010402 0%, #000101 100%);
+}
+
+.glow-orb {
+    position: absolute;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    border-radius: 50%;
+    -webkit-filter: blur(130px);
+    filter: blur(130px);
+    opacity: 0.2;
+    mix-blend-mode: screen;
+    will-change: transform;
+}
+
+.orb-primary {
+    top: -25%; 
+    left: -15%;
+    width: 65vw; 
+    height: 65vw;
+    -webkit-animation: driftSlow 28s infinite alternate ease-in-out;
+    -moz-animation: driftSlow 28s infinite alternate ease-in-out;
+    animation: driftSlow 28s infinite alternate ease-in-out;
+}
+
+.orb-secondary {
+    bottom: -25%; 
+    right: -15%;
+    width: 55vw; 
+    height: 55vw;
+    -webkit-animation: driftSlow 32s infinite alternate-reverse ease-in-out;
+    -moz-animation: driftSlow 32s infinite alternate-reverse ease-in-out;
+    animation: driftSlow 32s infinite alternate-reverse ease-in-out;
+    -webkit-animation-delay: -7s;
+    animation-delay: -7s;
+}
+
+.orb-accent {
+    -webkit-animation: pulseOrb 18s infinite alternate ease-in-out;
+    -moz-animation: pulseOrb 18s infinite alternate ease-in-out;
+    animation: pulseOrb 18s infinite alternate ease-in-out;
+}
+
+.glass-grid-overlay {
+    position: absolute;
+    top: 0; 
+    right: 0; 
+    bottom: 0; 
+    left: 0;
+    background-image: 
+        linear-gradient(rgba(0, 255, 136, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.02) 1px, transparent 1px);
+    background-size: 70px 70px;
+    z-index: -9;
+}
+
+/* --------------------------------------------------------------------------
+   6. MAIN LAYOUT STRUCTURE
+   -------------------------------------------------------------------------- */
+.app-container {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    z-index: 1;
+}
+
+.main-content {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    height: 100vh;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.spiritual-layout {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-top: 2.5rem;
+    padding-right: 2.5rem;
+    padding-bottom: 6rem;
+    padding-left: 2.5rem;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    gap: 2.5rem;
+    scroll-behavior: smooth;
+}
+
+.glass-panel {
+    background-color: var(--bg-surface-color);
+    -webkit-backdrop-filter: blur(25px);
+    backdrop-filter: blur(25px);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-style: solid;
+    border-color: var(--border-glass-thin);
+    -webkit-border-radius: var(--radius-xl);
+    -moz-border-radius: var(--radius-xl);
+    border-radius: var(--radius-xl);
+    -webkit-box-shadow: var(--shadow-soft-drop);
+    -moz-box-shadow: var(--shadow-soft-drop);
+    box-shadow: var(--shadow-soft-drop);
+    -webkit-transition: -webkit-transform var(--ease-normal), border-color var(--ease-normal), -webkit-box-shadow var(--ease-normal);
+    transition: transform var(--ease-normal), border-color var(--ease-normal), box-shadow var(--ease-normal);
+}
+
+.glass-panel:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    -webkit-box-shadow: 0px 15px 40px rgba(0, 0, 0, 0.8);
+    -moz-box-shadow: 0px 15px 40px rgba(0, 0, 0, 0.8);
+    box-shadow: 0px 15px 40px rgba(0, 0, 0, 0.8);
+}
+
+.glass-panel-header {
+    background-color: rgba(5, 10, 7, 0.85);
+    -webkit-backdrop-filter: blur(25px);
+    backdrop-filter: blur(25px);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: var(--border-glass-thin);
+}
+
+/* --------------------------------------------------------------------------
+   7. SIDEBAR NAVIGATION STYLES
+   -------------------------------------------------------------------------- */
+.sidebar {
+    width: var(--sidebar-base-width);
+    height: 100%;
+    background-color: rgba(5, 10, 8, 0.7);
+    border-right-width: 1px;
+    border-right-style: solid;
+    border-right-color: var(--border-glass-thin);
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    padding-top: 2rem;
+    padding-right: 1.5rem;
+    padding-bottom: 2rem;
+    padding-left: 1.5rem;
+    z-index: 100;
+    -webkit-box-shadow: 10px 0px 40px rgba(0,0,0,0.6);
+    -moz-box-shadow: 10px 0px 40px rgba(0,0,0,0.6);
+    box-shadow: 10px 0px 40px rgba(0,0,0,0.6);
+}
+
+.sidebar-header {
+    margin-bottom: 3.5rem;
+    padding-left: 0.5rem;
+}
+
+.logo {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 1.2rem;
+    cursor: pointer;
+    -webkit-transition: -webkit-transform var(--ease-bounce);
+    transition: transform var(--ease-bounce);
+}
+
+.logo:hover {
+    -webkit-transform: scale(1.05);
+    -moz-transform: scale(1.05);
+    -ms-transform: scale(1.05);
+    -o-transform: scale(1.05);
+    transform: scale(1.05);
+}
+
+.logo svg {
+    stroke: var(--accent-emerald);
+    -webkit-filter: drop-shadow(0px 0px 12px rgba(0, 255, 136, 0.6));
+    filter: drop-shadow(0px 0px 12px rgba(0, 255, 136, 0.6));
+    -webkit-animation: floatIcon 6s infinite ease-in-out;
+    animation: floatIcon 6s infinite ease-in-out;
+}
+
+.logo h2 {
+    font-weight: 900;
+    font-size: 1.6rem;
+    letter-spacing: 1.2px;
+    background-image: linear-gradient(90deg, #ffffff, #c4d4cc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+}
+
+.sidebar-nav {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.nav-list {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.nav-item {
+    -webkit-border-radius: var(--radius-md);
+    -moz-border-radius: var(--radius-md);
+    border-radius: var(--radius-md);
+    -webkit-transition: all var(--ease-normal);
+    transition: all var(--ease-normal);
+    position: relative;
+}
+
+.nav-link {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 1.2rem;
+    padding-top: 1rem;
+    padding-right: 1.2rem;
+    padding-bottom: 1rem;
+    padding-left: 1.2rem;
+    color: var(--text-secondary-color);
+    font-weight: 600;
+    font-size: 0.95rem;
+    -webkit-border-radius: var(--radius-md);
+    -moz-border-radius: var(--radius-md);
+    border-radius: var(--radius-md);
+    -webkit-transition: all var(--ease-normal);
+    transition: all var(--ease-normal);
+    z-index: 2;
+}
+
+.nav-icon {
+    width: 22px;
+    height: 22px;
+    -webkit-transition: all var(--ease-normal);
+    transition: all var(--ease-normal);
+    stroke-width: 2.2px;
+}
+
+.nav-item:hover .nav-link {
+    color: var(--text-primary-color);
+    -webkit-transform: translateX(10px);
+    -moz-transform: translateX(10px);
+    -ms-transform: translateX(10px);
+    -o-transform: translateX(10px);
+    transform: translateX(10px);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.nav-item:hover .nav-icon {
+    stroke: var(--accent-emerald);
+    -webkit-transform: scale(1.15);
+    -moz-transform: scale(1.15);
+    -ms-transform: scale(1.15);
+    -o-transform: scale(1.15);
+    transform: scale(1.15);
+}
+
+.nav-item.active {
+    background-color: rgba(0, 255, 136, 0.08);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-style: solid;
+    border-color: rgba(0, 255, 136, 0.25);
+    -webkit-box-shadow: inset 4px 0px 0px var(--accent-emerald);
+    -moz-box-shadow: inset 4px 0px 0px var(--accent-emerald);
+    box-shadow: inset 4px 0px 0px var(--accent-emerald);
+}
+
+.nav-item.active .nav-link {
+    color: var(--text-primary-color);
+    font-weight: 700;
+}
+
+.nav-item.active .nav-icon {
+    stroke: var(--accent-emerald);
+    fill: rgba(0, 255, 136, 0.15);
+    -webkit-filter: drop-shadow(0px 0px 8px rgba(0, 255, 136, 0.6));
+    filter: drop-shadow(0px 0px 8px rgba(0, 255, 136, 0.6));
+}
+
+.sidebar-footer {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top-width: 1px;
+    border-top-style: solid;
+    border-top-color: var(--border-glass-thin);
+}
+
+.logout-btn {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    gap: 0.8rem;
+    width: 100%;
+    padding-top: 1rem;
+    padding-right: 1rem;
+    padding-bottom: 1rem;
+    padding-left: 1rem;
+    color: var(--text-primary-color);
+    font-weight: 600;
+    font-size: 0.95rem;
+    -webkit-border-radius: var(--radius-md);
+    -moz-border-radius: var(--radius-md);
+    border-radius: var(--radius-md);
+    background-color: rgba(255, 255, 255, 0.03);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.1);
+    -webkit-transition: all var(--ease-fast);
+    transition: all var(--ease-fast);
+}
+
+.logout-btn svg {
+    width: 20px;
+    height: 20px;
+    color: var(--accent-magenta);
+}
+
+.logout-btn:hover {
+    background-color: rgba(255, 0, 122, 0.15);
+    border-color: var(--accent-magenta);
+    color: var(--accent-magenta);
+    -webkit-transform: translateY(-2px);
+    -moz-transform: translateY(-2px);
+    -ms-transform: translateY(-2px);
+    -o-transform: translateY(-2px);
+    transform: translateY(-2px);
+    -webkit-box-shadow: 0px 5px 15px rgba(255, 0, 122, 0.2);
+    -moz-box-shadow: 0px 5px 15px rgba(255, 0, 122, 0.2);
+    box-shadow: 0px 5px 15px rgba(255, 0, 122, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   8. TOPBAR & SEARCH ENGINE
+   -------------------------------------------------------------------------- */
+.topbar {
+    height: var(--topbar-base-height);
+    padding-top: 0;
+    padding-right: 2.5rem;
+    padding-bottom: 0;
+    padding-left: 2.5rem;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    z-index: 50;
+    -webkit-box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.4);
+    -moz-box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+.search-bar {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 1rem;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-style: solid;
+    border-color: var(--border-glass-thin);
+    padding-top: 0.8rem;
+    padding-right: 1.5rem;
+    padding-bottom: 0.8rem;
+    padding-left: 1.5rem;
+    -webkit-border-radius: 50px;
+    -moz-border-radius: 50px;
+    border-radius: 50px;
+    width: 480px;
+    -webkit-transition: all var(--ease-normal);
+    transition: all var(--ease-normal);
+}
+
+.search-bar:focus-within {
+    border-color: rgba(0, 255, 136, 0.5);
+    background-color: rgba(255, 255, 255, 0.06);
+    -webkit-box-shadow: var(--shadow-glow-emerald);
+    -moz-box-shadow: var(--shadow-glow-emerald);
+    box-shadow: var(--shadow-glow-emerald);
+    -webkit-transform: translateY(-2px);
+    -moz-transform: translateY(-2px);
+    -ms-transform: translateY(-2px);
+    -o-transform: translateY(-2px);
+    transform: translateY(-2px);
+}
+
+.search-bar svg {
+    width: 20px;
+    height: 20px;
+    color: var(--text-muted-color);
+    -webkit-transition: color var(--ease-fast);
+    transition: color var(--ease-fast);
+}
+
+.search-bar:focus-within svg {
+    color: var(--accent-emerald);
+}
+
+.search-bar input {
+    background-color: transparent;
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    color: var(--text-primary-color);
+    width: 100%;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.search-bar input::placeholder {
+    color: var(--text-muted-color);
+}
+
+.topbar-actions {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.location-badge {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #aaaaaa;
+    background-color: rgba(255, 255, 255, 0.05);
+    padding-top: 0.6rem;
+    padding-right: 1rem;
+    padding-bottom: 0.6rem;
+    padding-left: 1rem;
+    -webkit-border-radius: 50px;
+    -moz-border-radius: 50px;
+    border-radius: 50px;
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.gemini-status {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding-top: 0.6rem;
+    padding-right: 1.5rem;
+    padding-bottom: 0.6rem;
+    padding-left: 1.5rem;
+    -webkit-border-radius: 50px;
+    -moz-border-radius: 50px;
+    border-radius: 50px;
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-style: solid;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    -webkit-box-shadow: inset 0px 0px 10px rgba(0, 255, 136, 0.2);
+    -moz-box-shadow: inset 0px 0px 10px rgba(0, 255, 136, 0.2);
+    box-shadow: inset 0px 0px 10px rgba(0, 255, 136, 0.2);
+}
+
+.status-pulse {
+    width: 8px;
+    height: 8px;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    border-radius: 50%;
+    position: relative;
+}
+
+.status-pulse::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 16px;
+    height: 16px;
+    background-color: inherit;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    border-radius: 50%;
+    -webkit-animation: radarPulse 2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+    animation: radarPulse 2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.user-profile {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    cursor: pointer;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-style: solid;
+    border-color: transparent;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    border-radius: 50%;
+    -webkit-transition: all var(--ease-fast);
+    transition: all var(--ease-fast);
+}
+
+.user-profile:hover {
+    -webkit-transform: scale(1.1);
+    -moz-transform: scale(1.1);
+    -ms-transform: scale(1.1);
+    -o-transform: scale(1.1);
+    transform: scale(1.1);
+    -webkit-box-shadow: 0px 0px 20px rgba(0, 255, 136, 0.5);
+    -moz-box-shadow: 0px 0px 20px rgba(0, 255, 136, 0.5);
+    box-shadow: 0px 0px 20px rgba(0, 255, 136, 0.5);
+}
+
+.profile-img {
+    width: 48px;
+    height: 48px;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    border-radius: 50%;
+    object-fit: cover;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-style: solid;
+}
+
+/* --------------------------------------------------------------------------
+   9. PAGE HEADER (ISLAMIC OVERVIEW & COUNTDOWN)
+   -------------------------------------------------------------------------- */
+.page-header {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    -webkit-box-align: start;
+    -ms-flex-align: start;
+    align-items: flex-start;
+    padding-top: 3rem;
+    padding-right: 2.5rem;
+    padding-bottom: 3rem;
+    padding-left: 2.5rem;
+    background-image: linear-gradient(90deg, rgba(10, 20, 15, 0.9) 0%, rgba(5, 10, 8, 0.6) 100%);
+    border-left-width: 4px;
+    border-left-style: solid;
+    border-left-color: var(--accent-emerald);
+}
+
+.header-content-wrapper {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    -webkit-box-align: start;
+    -ms-flex-align: start;
+    align-items: flex-start;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 2rem;
+}
+
+.badge {
+    font-size: 0.8rem;
+    padding-top: 0.4rem;
+    padding-right: 1rem;
+    padding-bottom: 0.4rem;
+    padding-left: 1rem;
+    -webkit-border-radius: 50px;
+    -moz-border-radius: 50px;
+    border-radius: 50px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.active-prayer-box {
+    width: 380px;
+    background-color: rgba(0, 0, 0, 0.4);
+    padding-top: 1.8rem;
+    padding-right: 1.8rem;
+    padding-bottom: 1.8rem;
+    padding-left: 1.8rem;
+    -webkit-border-radius: var(--radius-lg);
+    -moz-border-radius: var(--radius-lg);
+    border-radius: var(--radius-lg);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-style: solid;
+    border-color: rgba(0, 255, 136, 0.2);
+    -webkit-box-shadow: inset 0px 2px 15px rgba(0, 255, 136, 0.1);
+    -moz-box-shadow: inset 0px 2px 15px rgba(0, 255, 136, 0.1);
+    box-shadow: inset 0px 2px 15px rgba(0, 255, 136, 0.1);
+    -webkit-transition: -webkit-transform 0.3s;
+    transition: transform 0.3s;
+}
+
+.active-prayer-box:hover {
+    -webkit-transform: translateY(-5px);
+    -moz-transform: translateY(-5px);
+    -ms-transform: translateY(-5px);
+    -o-transform: translateY(-5px);
+    transform: translateY(-5px);
+    -webkit-box-shadow: inset 0px 2px 15px rgba(0, 255, 136, 0.2), 0px 10px 20px rgba(0, 0, 0, 0.5);
+    -moz-box-shadow: inset 0px 2px 15px rgba(0, 255, 136, 0.2), 0px 10px 20px rgba(0, 0, 0, 0.5);
+    box-shadow: inset 0px 2px 15px rgba(0, 255, 136, 0.2), 0px 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   10. GEMINI AI SPIRITUAL ADVISOR
+   -------------------------------------------------------------------------- */
+.gemini-monitor-section {
+    padding-top: 2rem;
+    padding-right: 2.5rem;
+    padding-bottom: 2rem;
+    padding-left: 2.5rem;
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    margin-bottom: 2rem;
+}
+
+.gemini-monitor-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background-color: var(--accent-emerald);
+    -webkit-box-shadow: var(--shadow-glow-emerald);
+    -moz-box-shadow: var(--shadow-glow-emerald);
+    box-shadow: var(--shadow-glow-emerald);
+}
+
+.gemini-header {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.gemini-icon {
+    width: 32px;
+    height: 32px;
+    -webkit-animation: floatIcon 3s infinite ease-in-out;
+    -moz-animation: floatIcon 3s infinite ease-in-out;
+    animation: floatIcon 3s infinite ease-in-out;
+}
+
+.gemini-insight {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #e5dcf0;
+    font-style: italic;
+    border-left-width: 3px;
+    border-left-style: solid;
+    padding-left: 1.8rem;
+    -webkit-transition: opacity 0.5s ease;
+    transition: opacity 0.5s ease;
+}
+
+/* --------------------------------------------------------------------------
+   11. PRAYER TRACKER GRID (DAILY SALAH MATRIX)
+   -------------------------------------------------------------------------- */
+.prayer-tracker-widget {
+    padding-top: 2.5rem;
+    padding-right: 2.5rem;
+    padding-bottom: 2.5rem;
+    padding-left: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.widget-header {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+    padding-bottom: 1rem;
+}
+
+.prayer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   12. INDIVIDUAL PRAYER CARD STYLING & ACCENTS
+   -------------------------------------------------------------------------- */
+.prayer-card {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.05);
+    -webkit-border-radius: var(--radius-lg);
+    -moz-border-radius: var(--radius-lg);
+    border-radius: var(--radius-lg);
+    padding-top: 1.5rem;
+    padding-right: 1.5rem;
+    padding-bottom: 1.5rem;
+    padding-left: 1.5rem;
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    -webkit-transition: -webkit-transform 0.3s, -webkit-box-shadow 0.3s;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.prayer-card:hover {
+    -webkit-transform: translateY(-5px);
+    -moz-transform: translateY(-5px);
+    -ms-transform: translateY(-5px);
+    -o-transform: translateY(-5px);
+    transform: translateY(-5px);
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Individual Card Accents */
+#card-fajr:hover { -webkit-box-shadow: 0px 10px 25px rgba(0, 240, 255, 0.2); box-shadow: 0px 10px 25px rgba(0, 240, 255, 0.2); }
+#card-dhuhr:hover { -webkit-box-shadow: 0px 10px 25px rgba(255, 170, 0, 0.2); box-shadow: 0px 10px 25px rgba(255, 170, 0, 0.2); }
+#card-asr:hover { -webkit-box-shadow: 0px 10px 25px rgba(0, 255, 136, 0.2); box-shadow: 0px 10px 25px rgba(0, 255, 136, 0.2); }
+#card-maghrib:hover { -webkit-box-shadow: 0px 10px 25px rgba(255, 0, 122, 0.2); box-shadow: 0px 10px 25px rgba(255, 0, 122, 0.2); }
+#card-isha:hover { -webkit-box-shadow: 0px 10px 25px rgba(122, 0, 255, 0.2); box-shadow: 0px 10px 25px rgba(122, 0, 255, 0.2); }
+#card-tahajjud:hover, #card-ishraq:hover, #card-chasht:hover {
+    -webkit-box-shadow: 0px 10px 25px rgba(200, 184, 216, 0.2); 
+    box-shadow: 0px 10px 25px rgba(200, 184, 216, 0.2);
+    opacity: 1 !important;
+}
+
+/* Checkboxes */
+.custom-checkbox {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.custom-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    width: 28px;
+    height: 28px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-style: solid;
+    border-color: var(--text-muted-color);
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    border-radius: 8px;
+    position: relative;
+    -webkit-transition: all var(--ease-fast);
+    transition: all var(--ease-fast);
+}
+
+.custom-checkbox:hover input ~ .checkmark {
+    border-color: var(--accent-emerald);
+}
+
+.custom-checkbox input:checked ~ .checkmark {
+    background-color: var(--accent-emerald);
+    border-color: var(--accent-emerald);
+    -webkit-box-shadow: 0px 0px 15px rgba(0, 255, 136, 0.4);
+    box-shadow: 0px 0px 15px rgba(0, 255, 136, 0.4);
+}
+
+.checkmark::after {
+    content: '';
+    position: absolute;
+    display: none;
+    left: 9px;
+    top: 4px;
+    width: 6px;
+    height: 12px;
+    border-style: solid;
+    border-color: #000000;
+    border-width: 0 2px 2px 0;
+    -webkit-transform: rotate(45deg);
+    -moz-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    -o-transform: rotate(45deg);
+    transform: rotate(45deg);
+}
+
+.custom-checkbox input:checked ~ .checkmark::after {
+    display: block;
+}
+
+.btn-set-time:hover {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    color: #ffffff !important;
+    -webkit-transform: scale(1.05);
+    transform: scale(1.05);
+}
+
+/* --------------------------------------------------------------------------
+   13. FASTING (ROJA) HUB & TOGGLE SWITCH
+   -------------------------------------------------------------------------- */
+.spiritual-grid-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.fasting-engine-widget {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    -webkit-transition: .4s;
+    transition: .4s;
+    -webkit-border-radius: 34px;
+    border-radius: 34px;
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.slider-knob {
+    position: absolute;
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 3px;
+    background-color: #888888;
+    -webkit-transition: .4s;
+    transition: .4s;
+    -webkit-border-radius: 50%;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: rgba(0, 255, 136, 0.2);
+    border-color: var(--accent-emerald);
+    -webkit-box-shadow: 0px 0px 10px rgba(0, 255, 136, 0.3);
+    box-shadow: 0px 0px 10px rgba(0, 255, 136, 0.3);
+}
+
+input:checked + .slider .slider-knob {
+    -webkit-transform: translateX(24px);
+    -moz-transform: translateX(24px);
+    -ms-transform: translateX(24px);
+    -o-transform: translateX(24px);
+    transform: translateX(24px);
+    background-color: var(--accent-emerald);
+    -webkit-box-shadow: 0px 0px 10px var(--accent-emerald);
+    box-shadow: 0px 0px 10px var(--accent-emerald);
+}
+
+/* --------------------------------------------------------------------------
+   14. QURAN RECITATION LOG
+   -------------------------------------------------------------------------- */
+.quran-tracker-widget {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+}
+
+/* --------------------------------------------------------------------------
+   15. DIGITAL TASBEEH COUNTER
+   -------------------------------------------------------------------------- */
+.tasbeeh-circle {
+    position: relative;
+}
+
+.tasbeeh-circle::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    -webkit-border-radius: 50%;
+    border-radius: 50%;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-style: dashed;
+    border-color: var(--accent-purple);
+    -webkit-animation: spin 20s linear infinite;
+    animation: spin 20s linear infinite;
+    opacity: 0.5;
+}
+
+.tasbeeh-circle:active {
+    -webkit-transform: scale(0.95) !important;
+    transform: scale(0.95) !important;
+    -webkit-box-shadow: 0px 0px 15px rgba(122, 0, 255, 0.5), inset 0px 0px 40px rgba(122, 0, 255, 0.4) !important;
+    box-shadow: 0px 0px 15px rgba(122, 0, 255, 0.5), inset 0px 0px 40px rgba(122, 0, 255, 0.4) !important;
+}
+
+#btn-reset-tasbeeh:hover {
+    background-color: rgba(255, 51, 102, 0.2) !important;
+    color: #ffffff !important;
+    -webkit-box-shadow: 0px 0px 10px rgba(255, 51, 102, 0.4);
+    box-shadow: 0px 0px 10px rgba(255, 51, 102, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   16. CUSTOM DUA LIST & ARABIC FONTS
+   -------------------------------------------------------------------------- */
+.dua-list li {
+    -webkit-transition: all var(--ease-normal);
+    transition: all var(--ease-normal);
+}
+
+.dua-list li:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    -webkit-transform: translateX(5px);
+    transform: translateX(5px);
+    -webkit-box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.5);
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   17. MODAL SYSTEM (OVERLAYS, BOXES, FORMS)
+   -------------------------------------------------------------------------- */
+.modal-overlay {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh;
+    background-color: rgba(2, 4, 3, 0.9); 
+    -webkit-backdrop-filter: blur(25px);
+    backdrop-filter: blur(25px); 
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex; 
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center; 
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center; 
+    z-index: 2000;
+    opacity: 0; 
+    visibility: hidden; 
+    -webkit-transition: all var(--ease-normal);
+    transition: all var(--ease-normal);
+}
+
+.modal-overlay.active { 
+    opacity: 1; 
+    visibility: visible; 
+}
+
+.modal-box {
+    width: 100%; 
+    max-width: 600px; 
+    padding-top: 3rem;
+    padding-right: 3rem;
+    padding-bottom: 3rem;
+    padding-left: 3rem; 
+    background-color: rgba(10, 15, 12, 0.98);
+    -webkit-transform: translateY(40px) scale(0.95);
+    transform: translateY(40px) scale(0.95); 
+    -webkit-transition: all var(--ease-bounce);
+    transition: all var(--ease-bounce);
+    border-top-width: 1px;
+    border-top-style: solid;
+    border-top-color: rgba(255, 255, 255, 0.2); 
+    border-left-width: 1px;
+    border-left-style: solid;
+    border-left-color: rgba(255, 255, 255, 0.1);
+    -webkit-box-shadow: 0px 40px 80px rgba(0,0,0,0.95), 0px 0px 60px rgba(0, 255, 136, 0.2);
+    box-shadow: 0px 40px 80px rgba(0,0,0,0.95), 0px 0px 60px rgba(0, 255, 136, 0.2); 
+    -webkit-border-radius: var(--radius-xl);
+    border-radius: var(--radius-xl);
+}
+
+.modal-overlay.active .modal-box { 
+    -webkit-transform: translateY(0) scale(1);
+    transform: translateY(0) scale(1); 
+}
+
+.modal-header { 
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex; 
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between; 
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center; 
+    margin-bottom: 2.5rem; 
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: rgba(255, 255, 255, 0.08); 
+    padding-bottom: 1.2rem; 
+}
+
+.btn-close-modal { 
+    color: var(--text-muted-color); 
+    -webkit-transition: all var(--ease-fast);
+    transition: all var(--ease-fast); 
+    background-color: rgba(255, 255, 255, 0.05); 
+    padding-top: 8px;
+    padding-right: 8px;
+    padding-bottom: 8px;
+    padding-left: 8px; 
+    -webkit-border-radius: 50%;
+    border-radius: 50%; 
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    cursor: pointer; 
+}
+
+.btn-close-modal:hover { 
+    color: var(--accent-magenta); 
+    background-color: rgba(255, 0, 122, 0.15); 
+    -webkit-transform: rotate(90deg) scale(1.1);
+    transform: rotate(90deg) scale(1.1); 
+    -webkit-box-shadow: 0px 0px 15px rgba(255, 0, 122, 0.3);
+    box-shadow: 0px 0px 15px rgba(255, 0, 122, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   18. FORM INPUTS, SELECTS & BUTTONS
+   -------------------------------------------------------------------------- */
+.modal-body form { 
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex; 
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column; 
+    gap: 1.8rem; 
+}
+
+.input-group-row { 
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex; 
+    gap: 1.5rem; 
+}
+
+.input-group { 
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex; 
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column; 
+    gap: 0.6rem; 
+}
+
+.input-group label { 
+    font-size: 0.9rem; 
+    font-weight: 700; 
+    color: var(--text-secondary-color); 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+}
+
+.input-group input[type="text"], 
+.input-group input[type="number"], 
+.input-group input[type="password"], 
+.input-group input[type="time"],
+.input-group textarea, 
+.custom-select { 
+    width: 100%; 
+    padding-top: 1.2rem;
+    padding-right: 1.2rem;
+    padding-bottom: 1.2rem;
+    padding-left: 1.2rem; 
+    background-color: rgba(0, 0, 0, 0.6); 
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.1); 
+    -webkit-border-radius: var(--radius-sm);
+    border-radius: var(--radius-sm); 
+    color: #ffffff; 
+    font-size: 1.05rem; 
+    -webkit-transition: all var(--ease-fast);
+    transition: all var(--ease-fast); 
+    -webkit-box-shadow: inset 0px 2px 8px rgba(0, 0, 0, 0.6);
+    box-shadow: inset 0px 2px 8px rgba(0, 0, 0, 0.6); 
+}
+
+.input-group input:focus, 
+.input-group textarea:focus, 
+.custom-select:focus { 
+    border-color: var(--accent-emerald); 
+    -webkit-box-shadow: 0px 0px 20px rgba(0, 255, 136, 0.3), inset 0px 2px 8px rgba(0, 0, 0, 0.6);
+    box-shadow: 0px 0px 20px rgba(0, 255, 136, 0.3), inset 0px 2px 8px rgba(0, 0, 0, 0.6); 
+    background-color: rgba(0, 255, 136, 0.05); 
+}
+
+.btn-primary {
+    display: -webkit-inline-box;
+    display: -ms-inline-flexbox;
+    display: inline-flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    gap: 0.8rem;
+    padding-top: 1.2rem;
+    padding-right: 1.5rem;
+    padding-bottom: 1.2rem;
+    padding-left: 1.5rem;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    -webkit-border-radius: var(--radius-sm);
+    border-radius: var(--radius-sm);
+    -webkit-transition: all var(--ease-bounce);
+    transition: all var(--ease-bounce);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    -webkit-box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    -webkit-transform: translateY(-4px);
+    transform: translateY(-4px);
+    -webkit-filter: brightness(1.2);
+    filter: brightness(1.2);
+    -webkit-box-shadow: 0px 12px 25px rgba(0, 0, 0, 0.6), 0px 0px 20px rgba(0, 255, 136, 0.4);
+    box-shadow: 0px 12px 25px rgba(0, 0, 0, 0.6), 0px 0px 20px rgba(0, 255, 136, 0.4);
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   19. KEYFRAME ANIMATIONS
+   -------------------------------------------------------------------------- */
+@-webkit-keyframes driftSlow { 
+    0% { -webkit-transform: translate(0, 0) scale(1) rotate(0deg); } 
+    50% { -webkit-transform: translate(4%, 4%) scale(1.05) rotate(5deg); } 
+    100% { -webkit-transform: translate(-3%, -4%) scale(0.95) rotate(-5deg); } 
+}
+@keyframes driftSlow { 
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); } 
+    50% { transform: translate(4%, 4%) scale(1.05) rotate(5deg); } 
+    100% { transform: translate(-3%, -4%) scale(0.95) rotate(-5deg); } 
+}
+
+@-webkit-keyframes pulseOrb { 
+    0% { -webkit-transform: scale(1) translate(0,0); opacity: 0.1; } 
+    100% { -webkit-transform: scale(1.3) translate(-30px, 30px); opacity: 0.3; } 
+}
+@keyframes pulseOrb { 
+    0% { transform: scale(1) translate(0,0); opacity: 0.1; } 
+    100% { transform: scale(1.3) translate(-30px, 30px); opacity: 0.3; } 
+}
+
+@-webkit-keyframes floatIcon { 
+    0%, 100% { -webkit-transform: translateY(0); filter: drop-shadow(0px 0px 15px rgba(0, 255, 136, 0.6)); } 
+    50% { -webkit-transform: translateY(-10px); filter: drop-shadow(0px 0px 25px rgba(0, 255, 136, 1)); } 
+}
+@keyframes floatIcon { 
+    0%, 100% { transform: translateY(0); filter: drop-shadow(0px 0px 15px rgba(0, 255, 136, 0.6)); } 
+    50% { transform: translateY(-10px); filter: drop-shadow(0px 0px 25px rgba(0, 255, 136, 1)); } 
+}
+
+@-webkit-keyframes radarPulse { 
+    0% { -webkit-transform: scale(1); opacity: 0.9; } 
+    100% { -webkit-transform: scale(3.5); opacity: 0; } 
+}
+@keyframes radarPulse { 
+    0% { transform: scale(1); opacity: 0.9; } 
+    100% { transform: scale(3.5); opacity: 0; } 
+}
+
+@-webkit-keyframes spin { 
+    from { -webkit-transform: rotate(0deg); } 
+    to { -webkit-transform: rotate(360deg); } 
+}
+@keyframes spin { 
+    from { transform: rotate(0deg); } 
+    to { transform: rotate(360deg); } 
+}
+
+@-webkit-keyframes shakeBox { 
+    0%, 100% { -webkit-transform: translateX(0); } 
+    25% { -webkit-transform: translateX(-12px) rotate(-1deg); } 
+    75% { -webkit-transform: translateX(12px) rotate(1deg); } 
+}
+@keyframes shakeBox { 
+    0%, 100% { transform: translateX(0); } 
+    25% { transform: translateX(-12px) rotate(-1deg); } 
+    75% { transform: translateX(12px) rotate(1deg); } 
+}
+
+@-webkit-keyframes pulseLock { 
+    0%, 100% { -webkit-transform: scale(1); -webkit-box-shadow: 0px 0px 0px 0px rgba(0, 255, 136, 0.5); } 
+    50% { -webkit-transform: scale(1.08); -webkit-box-shadow: 0px 0px 0px 20px rgba(0, 255, 136, 0); } 
+}
+@keyframes pulseLock { 
+    0%, 100% { transform: scale(1); box-shadow: 0px 0px 0px 0px rgba(0, 255, 136, 0.5); } 
+    50% { transform: scale(1.08); box-shadow: 0px 0px 0px 20px rgba(0, 255, 136, 0); } 
+}
+
+/* --------------------------------------------------------------------------
+   20. RESPONSIVE MEDIA QUERIES
+   -------------------------------------------------------------------------- */
+/* 1600px+ (Ultra Wide) */
+@media screen and (min-width: 1600px) {
+    .prayer-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* 1400px (Laptops) */
+@media screen and (max-width: 1400px) {
+    .prayer-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .spiritual-grid-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 1200px (Small Laptops) */
+@media screen and (max-width: 1200px) {
+    html {
+        font-size: 15px;
+    }
+    .header-content-wrapper {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        -webkit-box-align: start !important;
+        -ms-flex-align: start !important;
+        align-items: flex-start !important;
+        gap: 2rem;
+    }
+    .active-prayer-box {
+        width: 100%;
+        max-width: 500px;
+    }
+}
+
+/* 992px (Tablets Landscape) */
+@media screen and (max-width: 992px) {
+    .app-container {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        -webkit-box-orient: horizontal;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+        flex-direction: row;
+        -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+        justify-content: space-between;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        padding-top: 1.5rem;
+        padding-right: 2rem;
+        padding-bottom: 1.5rem;
+        padding-left: 2rem;
+        border-right-width: 0;
+        border-bottom-width: 1px;
+        border-bottom-style: solid;
+        border-bottom-color: var(--border-glass-thin);
+    }
+    .sidebar-header {
+        margin-bottom: 0;
+        padding-left: 0;
+    }
+    .sidebar-nav, .sidebar-footer {
+        display: none;
+    }
+    .topbar {
+        padding-top: 1.5rem;
+        padding-right: 2rem;
+        padding-bottom: 1.5rem;
+        padding-left: 2rem;
+    }
+    .prayer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 768px (Tablets Portrait) */
+@media screen and (max-width: 768px) {
+    html {
+        font-size: 14px;
+    }
+    .spiritual-layout {
+        padding-top: 1.5rem;
+        padding-right: 1.5rem;
+        padding-bottom: 1.5rem;
+        padding-left: 1.5rem;
+        gap: 1.5rem;
+    }
+    .topbar {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        height: auto;
+        padding-top: 1.5rem;
+        padding-right: 1.5rem;
+        padding-bottom: 1.5rem;
+        padding-left: 1.5rem;
+        gap: 1.5rem;
+    }
+    .search-bar {
+        width: 100%;
+    }
+    .prayer-grid {
+        grid-template-columns: 1fr;
+    }
+    .roja-times {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+    }
+    .input-group-row {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+}
+
+/* 576px (Large Phones) */
+@media screen and (max-width: 576px) {
+    .header-titles h1 {
+        font-size: 2.2rem;
+    }
+    .active-prayer-box {
+        padding-top: 1.2rem;
+        padding-right: 1.2rem;
+        padding-bottom: 1.2rem;
+        padding-left: 1.2rem;
+    }
+    .tasbeeh-circle {
+        width: 160px;
+        height: 160px;
+    }
+    #tasbeeh-count {
+        font-size: 3rem;
+    }
+}
+
+/* 480px (Small Phones) */
+@media screen and (max-width: 480px) {
+    .header-titles h1 {
+        font-size: 1.8rem;
+    }
+    .quick-actions {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+    }
+    .modal-box {
+        padding-top: 2rem;
+        padding-right: 1.5rem;
+        padding-bottom: 2rem;
+        padding-left: 1.5rem;
+        -webkit-border-radius: 16px;
+        -moz-border-radius: 16px;
+        border-radius: 16px;
+    }
+    .btn-primary {
+        width: 100%;
+    }
+    .location-badge {
+        display: none;
+    }
+}
