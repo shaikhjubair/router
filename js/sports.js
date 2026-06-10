@@ -827,66 +827,58 @@ document.addEventListener('DOMContentLoaded', () => {
             this.render();
 
             appEvents.on('state:logsUpdated', () => this.render());
+            
+            // Event delegation for delete buttons
+            if (this.tbody) {
+                this.tbody.addEventListener('click', (e) => {
+                    const deleteBtn = e.target.closest('.delete-log-btn');
+                    if (deleteBtn) {
+                        const id = deleteBtn.getAttribute('data-id');
+                        if (confirm('Delete this telemetry log?')) {
+                            AppState.deleteLog(id);
+                            ToastService.show('Telemetry Log Purged.', 'info');
+                        }
+                    }
+                });
+            }
         }
 
         static render() {
             if (!this.tbody) return;
-            this.tbody.innerHTML = '';
+            const data = AppState.logs;
 
-            if (AppState.logs.length === 0) {
-                this.tbody.innerHTML = `
-                    <tr>
-                        <td colspan="5" style="text-align:center; padding: 2rem; color: var(--text-muted);">
-                            No telemetry logs found in current registry.
-                        </td>
-                    </tr>
-                `;
+            if (data.length === 0) {
+                this.tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 20px; color:#888;">No Telemetry Data Available in Local Storage.</td></tr>`;
                 return;
             }
 
-            // Enforce Pagination (Top 10 limit for UI speed)
-            const paginatedLogs = AppState.logs.slice(0, CONFIG.PAGINATION.LOGS_PER_PAGE);
+            let html = '';
+            // Display last 15 logs max
+            const displayData = [...data].reverse().slice(0, 15);
 
-            paginatedLogs.forEach(log => {
-                const exProfile = AppState.getExerciseById(log.exerciseId);
-                const exName = exProfile ? exProfile.name : 'Orphaned Log Entry';
-                const metricSuffix = exProfile ? CONFIG.METRIC_UNITS[exProfile.metric] : '';
-                
-                // Intensity Visual Mapping
-                let pillClass = 'pill-low';
-                if (log.intensity === 'Medium') pillClass = 'pill-medium';
-                if (log.intensity === 'High') pillClass = 'pill-high';
-                if (log.intensity === 'Max') pillClass = 'pill-max';
+            displayData.forEach(log => {
+                let intenseColor = '#888';
+                if(log.intensity === 'High') intenseColor = '#ffaa00';
+                if(log.intensity === 'Max') intenseColor = '#ff007a';
+                if(log.intensity === 'Medium') intenseColor = '#00f0ff';
+                if(log.intensity === 'Low') intenseColor = '#00ff88';
 
-                // Category Visual Mapping
-                let categoryColorClass = 'table-cell-accent-cyan';
-                if (exProfile && exProfile.category === 'Gym') categoryColorClass = 'table-cell-accent-amber';
-                if (exProfile && exProfile.category === 'Cardio') categoryColorClass = 'table-cell-accent-magenta';
-
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td><div class="table-cell-bold">${exName}</div></td>
-                    <td><div class="table-cell-muted">${TimeUtils.formatDateDisplay(log.date)}</div></td>
-                    <td><div class="${categoryColorClass}">${log.value} ${metricSuffix}</div></td>
-                    <td><span class="intensity-pill ${pillClass}">${log.intensity} Load</span></td>
-                    <td>
-                        <button class="btn-row-purge delete-log-trigger" data-id="${log.id}" aria-label="Purge Entry">Purge Registry</button>
-                    </td>
+                html += `
+                    <tr>
+                        <td style="color: var(--text-muted); font-size: 0.85rem;">${new Date(log.date).toLocaleDateString()}</td>
+                        <td style="font-weight: 600; color: #fff;">${log.type}</td>
+                        <td style="color: #00f0ff;">${log.duration} <span style="font-size:0.7rem;">Mins</span></td>
+                        <td><span style="color: ${intenseColor}; padding: 2px 8px; background: ${intenseColor}15; border-radius: 4px; font-size: 0.8rem;">${log.intensity}</span></td>
+                        <td style="color: #fff;">${log.value || '--'}</td>
+                        <td style="color: #ffaa00; font-family: 'Space Mono', monospace;">+${log.calories || 0}</td>
+                        <td style="text-align: right;">
+                            <button class="delete-log-btn" data-id="${log.id}" style="background:transparent; border:1px solid #ff007a; color:#ff007a; border-radius:4px; padding:2px 8px; cursor:pointer; font-size:0.8rem; transition:0.3s;">Delete</button>
+                        </td>
+                    </tr>
                 `;
-
-                this.tbody.appendChild(tr);
             });
 
-            // Bind Table Deletion Triggers
-            document.querySelectorAll('.delete-log-trigger').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    const logId = e.target.getAttribute('data-id');
-                    if (confirm('CRITICAL: Purge this telemetry log from historical records permanently?')) {
-                        AppState.deleteTelemetryLog(logId);
-                        ToastService.show('Telemetry log expunged.', 'warning');
-                    }
-                });
-            });
+            this.tbody.innerHTML = html;
         }
     }
 
@@ -899,44 +891,53 @@ document.addEventListener('DOMContentLoaded', () => {
             this.render();
 
             appEvents.on('state:exercisesUpdated', () => this.render());
+            
+            // Event delegation for delete buttons
+            if (this.container) {
+                this.container.addEventListener('click', (e) => {
+                    const deleteBtn = e.target.closest('.delete-ex-btn');
+                    if (deleteBtn) {
+                        const id = deleteBtn.getAttribute('data-id');
+                        if (confirm('Delete this exercise schema?')) {
+                            AppState.deleteExercise(id);
+                            ToastService.show('Exercise Schema Purged.', 'info');
+                        }
+                    }
+                });
+            }
         }
 
         static render() {
             if (!this.container) return;
-            this.container.innerHTML = '';
+            const data = AppState.exercises;
 
-            AppState.exercises.forEach(ex => {
-                let iconChar = '🏃';
-                let badgeClass = 'badge-cyan';
-                let displayMetric = 'Unknown';
+            if (data.length === 0) {
+                this.container.innerHTML = `<div style="text-align:center; padding: 20px; color:#888;">No Master Profiles Synchronized.</div>`;
+                return;
+            }
 
-                // Map metrics to display string
-                if (ex.metric === 'reps') displayMetric = 'Count (Reps)';
-                if (ex.metric === 'duration') displayMetric = 'Temporal (Mins)';
-                if (ex.metric === 'distance') displayMetric = 'Distance (Km)';
-
-                // Map Categories to UI Styles
-                if (ex.category === 'Calisthenics') { iconChar = '🤸'; badgeClass = 'badge-emerald'; }
-                if (ex.category === 'Gym') { iconChar = '🏋️'; badgeClass = 'badge-amber'; }
-                if (ex.category === 'Cardio') { iconChar = '🚴'; badgeClass = 'badge-magenta'; }
-                if (ex.name.toLowerCase().includes('plank')) iconChar = '⏱️';
-
-                const block = document.createElement('div');
-                block.className = 'profile-node-block animate-slide-up';
-                
-                block.innerHTML = `
-                    <div class="node-primary-details">
-                        <span class="node-avatar-char">${iconChar}</span>
-                        <div class="node-names-wrap">
-                            <span class="node-main-title">${ex.name}</span>
-                            <span class="node-sub-meta">${ex.category} Architecture</span>
+            let html = '';
+            data.forEach(ex => {
+                html += `
+                    <div class="schema-list-item" style="display:flex; justify-content:space-between; align-items:center; padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(0,240,255,0.1); border: 1px solid rgba(0,240,255,0.3); display: flex; justify-content: center; align-items: center; font-size: 1.2rem; color: #00f0ff;">
+                                ⚡
+                            </div>
+                            <div>
+                                <h4 style="color: #fff; font-size: 0.95rem; font-weight: 600;">${ex.name}</h4>
+                                <span style="font-size: 0.8rem; color: #888;">Primary Vector: <span style="color: #ff007a;">${ex.group}</span></span>
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap: 10px;">
+                            <span style="background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; color: #fff;">${ex.pr || 0} ${CONFIG.METRIC_UNITS[ex.metric] || 'Units'} PR</span>
+                            <button class="delete-ex-btn" data-id="${ex.id}" style="background:transparent; border:none; color:#ff007a; cursor:pointer; font-size:1.2rem;" title="Delete Schema">×</button>
                         </div>
                     </div>
-                    <span class="node-type-badge ${badgeClass}">${displayMetric}</span>
                 `;
-
-                this.container.appendChild(block);
             });
+
+            this.container.innerHTML = html;
         }
     }
 

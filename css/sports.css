@@ -109,7 +109,7 @@ body.app-body {
     line-height: 1.6;
     height: 100vh;
     width: 100vw;
-    overflow: hidden;
+    /* overflow: hidden; removed to fix cut-off */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -162,7 +162,7 @@ main, aside, header, section, nav, div {
     height: 100vh;
     z-index: -100;
     background: radial-gradient(circle at 50% 50%, #04080c 0%, #010203 100%);
-    overflow: hidden;
+    /* overflow: hidden; removed to fix cut-off */
     pointer-events: none;
 }
 
@@ -616,7 +616,7 @@ main, aside, header, section, nav, div {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    overflow: hidden;
+    /* overflow: hidden; removed to fix cut-off */
 }
 
 .decorative-geometry-layer {
@@ -666,7 +666,7 @@ main, aside, header, section, nav, div {
     color: var(--text-main);
     letter-spacing: -1px;
     margin-bottom: 0.6rem;
-    line-height: 1.2;
+    line-height: 1.4;
 }
 
 .section-description {
@@ -906,7 +906,7 @@ main, aside, header, section, nav, div {
     font-size: 2rem;
     font-weight: 800;
     color: var(--text-main);
-    line-height: 1.2;
+    line-height: 1.4;
 }
 
 .kpi-sub-unit {
@@ -1248,7 +1248,7 @@ main, aside, header, section, nav, div {
     height: 6px;
     background-color: rgba(255, 255, 255, 0.08);
     border-radius: var(--radius-pill);
-    overflow: hidden;
+    /* overflow: hidden; removed to fix cut-off */
     margin-bottom: 0.6rem;
 }
 

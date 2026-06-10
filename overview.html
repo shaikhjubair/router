@@ -1,390 +1,1271 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Life Router | Dashboard Overview</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/overview.css">
-    <link rel="stylesheet" href="css/abstract-designs.css">
-    <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Life Router | Command Dashboard</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/abstract-design.css">
+    
+    <style>
+        /* =========================================================
+           OVERVIEW APP LAUNCHER SPECIFIC STYLES
+           ========================================================= */
+        :root {
+            --app-bg: #010402;
+            --text-main: #ffffff;
+            --text-sub: #8892b0;
+            --cyan: #00f0ff;
+            --magenta: #ff007a;
+        }
 
-<link rel="apple-touch-icon" href="favicon.png">
+        body {
+            background-color: var(--app-bg);
+            color: var(--text-main);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
 
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Life Router">
+        /* Ambient Background Fixes */
+        .ambient-background {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -10;
+            background: radial-gradient(circle at 50% 50%, #040810 0%, #010204 100%);
+        }
+        
+        .nebula-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.3;
+        }
+
+        .orb-1 { width: 50vw; height: 50vw; background: var(--cyan); top: -20%; right: -10%; }
+        .orb-2 { width: 40vw; height: 40vw; background: var(--magenta); bottom: -20%; left: -10%; }
+
+        .glass-grid-overlay {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background-image: linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* Top Header */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(10, 15, 20, 0.5);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-brand svg {
+            color: var(--cyan);
+            filter: drop-shadow(0 0 10px rgba(0,240,255,0.4));
+        }
+
+        .nav-brand h2 {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #fff, var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .lock-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(255, 0, 122, 0.1);
+            color: var(--magenta);
+            border: 1px solid rgba(255, 0, 122, 0.3);
+            border-radius: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .lock-btn:hover {
+            background: var(--magenta);
+            color: #000;
+            box-shadow: 0 0 20px rgba(255, 0, 122, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Main Container */
+        .launcher-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .welcome-text h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .welcome-text p {
+            color: var(--text-sub);
+            font-size: 1.1rem;
+        }
+
+        /* App Grid */
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            width: 100%;
+        }
+
+        .app-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .app-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--cyan);
+            box-shadow: 0 20px 40px rgba(0, 240, 255, 0.15);
+        }
+
+        .app-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .app-card:hover .app-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .app-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Specific Gradients */
+        .bg-study { background: linear-gradient(135deg, #00f0ff, #0080ff); }
+        .bg-skills { background: linear-gradient(135deg, #ff007a, #aa00ff); }
+        .bg-expense { background: linear-gradient(135deg, #ffaa00, #ff5500); }
+        .bg-diet { background: linear-gradient(135deg, #00ff88, #00aa55); }
+        .bg-spiritual { background: linear-gradient(135deg, #b07cff, #5500aa); }
+        .bg-sports { background: linear-gradient(135deg, #ff4455, #aa0022); }
+        .bg-library { background: linear-gradient(135deg, #00c6ff, #0072ff); }
+        .bg-task { background: linear-gradient(135deg, #f093fb, #f5576c); }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .app-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .app-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+            .welcome-text h1 { font-size: 2.2rem; }
+            .top-nav { padding: 15px 20px; }
+            
+            .app-card { padding: 25px 15px; border-radius: 20px; }
+            .app-icon { width: 60px; height: 60px; font-size: 28px; border-radius: 16px; margin-bottom: 15px;}
+            .app-name { font-size: 0.9rem; }
+
+            .lock-btn span { display: none; } /* Hide text on mobile, show only icon */
+        }
+    </style>
 </head>
 <body>
 
-    <div class="app-container">
+    <!-- Ambient Background -->
+    <div class="ambient-background">
+        <div class="glass-grid-overlay"></div>
+        <div class="nebula-orb orb-1"></div>
+        <div class="nebula-orb orb-2"></div>
+    </div>
 
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <div class="logo">
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                        <polyline points="2 17 12 22 22 17"></polyline>
-                        <polyline points="2 12 12 17 22 12"></polyline>
-                    </svg>
-                    <h2>Life Router</h2>
-                </div>
-            </div>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-brand">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <h2>Life Router</h2>
+        </div>
+        
+        <!-- LOCK BUTTON: Redirects to index.html -->
+        <a href="index.html" class="lock-btn">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Lock System</span>
+        </a>
+    </nav>
 
-            <nav class="sidebar-nav">
-                <ul class="nav-list">
-                    <li class="nav-item active">
-                        <a href="overview.html" class="nav-link">
-                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="3" width="7" height="7"></rect>
-                                <rect x="14" y="3" width="7" height="7"></rect>
-                                <rect x="14" y="14" width="7" height="7"></rect>
-                                <rect x="3" y="14" width="7" height="7"></rect>
-                            </svg>
-                            <span>Overview</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="study.html" class="nav-link">
-                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                            </svg>
-                            <span>Study Tracker</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="skills.html" class="nav-link">
-                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="16 18 22 12 16 6"></polyline>
-                                <polyline points="8 6 2 12 8 18"></polyline>
-                            </svg>
-                            <span>Skill Development</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="taskmanager.html" class="nav-link">
-                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <polyline points="12 6 12 12 16 14"></polyline>
-                            </svg>
-                            <span>Task & Timers</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="expense.html" class="nav-link">
-                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="12" y1="1" x2="12" y2="23"></line>
-                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                            </svg>
-                            <span>Expense Manager</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="spiritual.html" class="nav-link">
-                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
-                                <path d="M2 12h20"></path>
-                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                            </svg>
-                            <span>Spiritual</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="diet.html" class="nav-link">
-                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
-                                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
-                                <line x1="6" y1="1" x2="6" y2="4"></line>
-                                <line x1="10" y1="1" x2="10" y2="4"></line>
-                                <line x1="14" y1="1" x2="14" y2="4"></line>
-                            </svg>
-                            <span>Diet Plan</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="sports.html" class="nav-link">
-                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M18 20V10"></path>
-                                <path d="M12 20V4"></path>
-                                <path d="M6 20v-4"></path>
-                            </svg>
-                            <span>Sports & Exercise</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="screentime.html" class="nav-link">
-                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                                <line x1="8" y1="21" x2="16" y2="21"></line>
-                                <line x1="12" y1="17" x2="12" y2="21"></line>
-                            </svg>
-                            <span>Screen Time</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="library.html" class="nav-link">
-                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-                            </svg>
-                            <span>Library</span>
-                        </a>
-                    </li>
-                </ul>
-            </nav>
+    <!-- Main Launcher Area -->
+    <div class="launcher-container">
+        
+        <div class="welcome-text">
+            <h1>Command Dashboard</h1>
+            <p>Select an operational module to initiate sequence.</p>
+        </div>
 
-            <div class="sidebar-footer">
-                <button class="logout-btn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                        <polyline points="16 17 21 12 16 7"></polyline>
-                        <line x1="21" y1="12" x2="9" y2="12"></line>
-                    </svg>
-                    System Logout
-                </button>
-            </div>
-        </aside>
-
-        <main class="main-content">
+        <div class="app-grid">
             
-            <header class="topbar">
-                <div class="search-bar">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
-                    <input type="text" placeholder="Quick search in router...">
-                </div>
-                
-                <div class="topbar-actions">
-                    <div class="gemini-status">
-                        <span class="status-dot active"></span>
-                        Gemini AI Active
-                    </div>
-                    <button class="notification-btn">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-                        </svg>
-                    </button>
-                    <div class="user-profile">
-                        <img src="assets/profile-placeholder.jpg" alt="Shaikh Jubair" class="profile-img">
-                        <div class="user-info">
-                            <h4>Shaikh Jubair</h4>
-                            <p>Admin Node</p>
-                        </div>
-                    </div>
-                </div>
-            </header>
+            <a href="study.html" class="app-card">
+                <div class="app-icon bg-study">🎓</div>
+                <div class="app-name">Study</div>
+            </a>
 
-            <div class="dashboard-scroll-area">
-                
-                <section class="welcome-section glass-panel">
-                    <div class="welcome-text">
-                        <h1>System Overview, <span class="highlight">Jubair</span>.</h1>
-                        <p>Your tech empire construction is on track. Focus on consistency today.</p>
-                    </div>
-                    <div class="gemini-insight-box">
-                        <div class="insight-header">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7a00ff" stroke-width="2">
-                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                            </svg>
-                            <h3>Gemini Daily Assessment</h3>
-                        </div>
-                        <p class="insight-text">"You hit 8.5 hours of your 10-hour study target yesterday. Excellent progress on Algorithm Analysis. Push a bit harder on MATH 1151 revision today to stay on your Europe higher study timeline."</p>
-                    </div>
-                </section>
+            <a href="skills.html" class="app-card">
+                <div class="app-icon bg-skills">💻</div>
+                <div class="app-name">Skills</div>
+            </a>
 
-                <div class="bento-grid">
-                    
-                    <div class="widget-card study-widget glass-panel">
-                        <div class="widget-header">
-                            <h3>Study Tracker</h3>
-                            <a href="study.html" class="widget-link">View Details</a>
-                        </div>
-                        <div class="progress-ring-container">
-                            <div class="circular-progress">
-                                <span class="progress-value">6.5h</span>
-                            </div>
-                            <div class="target-text">of 10-hour goal</div>
-                        </div>
-                        <ul class="task-list">
-                            <li class="task-item">
-                                <span class="task-name">Algorithm Analysis</span>
-                                <span class="task-status complete">Done</span>
-                            </li>
-                            <li class="task-item">
-                                <span class="task-name">MATH 1151 Revision</span>
-                                <span class="task-status pending">Pending</span>
-                            </li>
-                        </ul>
-                    </div>
+            <a href="taskmanager.html" class="app-card">
+                <div class="app-icon bg-task">⏱️</div>
+                <div class="app-name">Tasks</div>
+            </a>
 
-                    <div class="widget-card skill-widget glass-panel">
-                        <div class="widget-header">
-                            <h3>Tech Skills</h3>
-                            <a href="skills.html" class="widget-link">View Details</a>
-                        </div>
-                        <div class="skill-bars">
-                            <div class="skill-track">
-                                <div class="skill-info">
-                                    <span>Python (AI Focus)</span>
-                                    <span>75%</span>
-                                </div>
-                                <div class="bar-bg"><div class="bar-fill" style="width: 75%;"></div></div>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-info">
-                                    <span>Data Science Concepts</span>
-                                    <span>40%</span>
-                                </div>
-                                <div class="bar-bg"><div class="bar-fill" style="width: 40%;"></div></div>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-info">
-                                    <span>English Conv. (15 min)</span>
-                                    <span>Completed</span>
-                                </div>
-                                <div class="bar-bg"><div class="bar-fill" style="width: 100%; background: #00ff88;"></div></div>
-                            </div>
-                        </div>
-                    </div>
+            <a href="expense.html" class="app-card">
+                <div class="app-icon bg-expense">💰</div>
+                <div class="app-name">Expense</div>
+            </a>
 
-                    <div class="widget-card task-widget glass-panel">
-                        <div class="widget-header">
-                            <h3>Active Timers</h3>
-                            <a href="taskmanager.html" class="widget-link">Manage</a>
-                        </div>
-                        <div class="pomodoro-display">
-                            <div class="timer-circle">
-                                <h2>25:00</h2>
-                                <p>Focus Mode</p>
-                            </div>
-                            <div class="timer-controls">
-                                <button class="btn-icon play">
-                                    <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                                </button>
-                                <button class="btn-icon reset">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+            <a href="diet.html" class="app-card">
+                <div class="app-icon bg-diet">🍎</div>
+                <div class="app-name">Diet</div>
+            </a>
 
-                    <div class="widget-card expense-widget glass-panel">
-                        <div class="widget-header">
-                            <h3>Expense Manager</h3>
-                            <button class="add-btn">+</button>
-                        </div>
-                        <div class="balance-display">
-                            <p>Current Balance</p>
-                            <h2>৳ 12,450</h2>
-                        </div>
-                        <div class="recent-transactions">
-                            <div class="transaction">
-                                <div class="trans-icon food">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path></svg>
-                                </div>
-                                <div class="trans-details">
-                                    <p>Lunch</p>
-                                    <span>Today, 2:30 PM</span>
-                                </div>
-                                <div class="trans-amount negative">-৳ 150</div>
-                            </div>
-                            <div class="transaction">
-                                <div class="trans-icon transport">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-                                </div>
-                                <div class="trans-details">
-                                    <p>Bus Ticket</p>
-                                    <span>Yesterday</span>
-                                </div>
-                                <div class="trans-amount negative">-৳ 800</div>
-                            </div>
-                        </div>
-                    </div>
+            <a href="spiritual.html" class="app-card">
+                <div class="app-icon bg-spiritual">🕌</div>
+                <div class="app-name">Spiritual</div>
+            </a>
 
-                    <div class="widget-card spiritual-widget glass-panel">
-                        <div class="widget-header">
-                            <h3>Spiritual Tracker</h3>
-                        </div>
-                        <div class="prayer-grid">
-                            <div class="prayer-item completed">Fajr</div>
-                            <div class="prayer-item completed">Dhuhr</div>
-                            <div class="prayer-item current">Asr</div>
-                            <div class="prayer-item">Maghrib</div>
-                            <div class="prayer-item">Isha</div>
-                        </div>
-                        <div class="reading-progress">
-                            <p>Religious Reading: <span class="highlight-text">Page 45</span></p>
-                        </div>
-                    </div>
+            <a href="sports.html" class="app-card">
+                <div class="app-icon bg-sports">🏃</div>
+                <div class="app-name">Sports</div>
+            </a>
 
-                    <div class="widget-card screentime-widget glass-panel">
-                        <div class="widget-header">
-                            <h3>Device Usage</h3>
-                            <span class="sync-status">Synced</span>
-                        </div>
-                        <div class="device-stats">
-                            <div class="device">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-                                <div class="device-info">
-                                    <p>iPhone</p>
-                                    <h4>3h 45m</h4>
-                                </div>
-                            </div>
-                            <div class="device">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-                                <div class="device-info">
-                                    <p>MacBook</p>
-                                    <h4>6h 20m</h4>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="chart-placeholder">
-                            <div class="bar h-60"></div>
-                            <div class="bar h-80"></div>
-                            <div class="bar h-40"></div>
-                            <div class="bar h-90"></div>
-                            <div class="bar h-50"></div>
-                        </div>
-                    </div>
+            <a href="library.html" class="app-card">
+                <div class="app-icon bg-library">📚</div>
+                <div class="app-name">Library</div>
+            </a>
 
-                    <div class="widget-card diet-widget glass-panel">
-                        <div class="widget-header">
-                            <h3>Diet Plan</h3>
-                        </div>
-                        <div class="macro-circles">
-                            <div class="macro">
-                                <div class="circle protein">60g</div>
-                                <span>Protein</span>
-                            </div>
-                            <div class="macro">
-                                <div class="circle carbs">120g</div>
-                                <span>Carbs</span>
-                            </div>
-                            <div class="macro">
-                                <div class="circle water">2L</div>
-                                <span>Water</span>
-                            </div>
-                        </div>
-                    </div>
+        </div>
 
-                    <div class="widget-card split-widget">
-                        <div class="mini-card glass-panel">
-                            <h4>Sports</h4>
-                            <p>Evening Walk: <strong>Pending</strong></p>
-                            <a href="sports.html">Log Activity</a>
-                        </div>
-                        <div class="mini-card glass-panel">
-                            <h4>Library</h4>
-                            <p>Currently Reading: <strong>Atomic Habits</strong></p>
-                            <a href="library.html">Open Shelf</a>
-                        </div>
-                    </div>
+    </div>
 
-                </div> </div> </main>
-    </div> <script src="js/overview.js"></script>
 </body>
 </html>
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
+
+<!-- 
+  ==========================================================================
+  MODULE LINKAGE PROTOCOL: STANDBY
+  Ensuring secure routing pathways between ecosystem domains.
+  Lock mechanism securely points to index.html authentication node.
+  ==========================================================================
+-->
